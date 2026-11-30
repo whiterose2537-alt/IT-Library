@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>วิดีโอแนะนำการใช้งาน | ห้องสมุดศูนย์แพทย์ศาสตร์ศึกษา</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* ===== พาเลตพาสเทลสดใส (Bright Pastel Multi-color) ===== */
+    /* สีหลัก: ฟ้าสดใส */
+    --blue:        #4DA8DA;
+    --blue-deep:   #2E7FB5;
+    --blue-text:   #185FA5;
+    --blue-pale:   #E2F1FB;
+    /* มินต์เทียล */
+    --teal:        #2EC4B6;
+    --teal-deep:   #1AA295;
+    --teal-text:   #0F6E56;
+    --teal-pale:   #DEF7F3;
+    /* คอรัลส้มอ่อน */
+    --coral:       #FF9F68;
+    --coral-deep:  #F0824A;
+    --coral-text:  #C25718;
+    --coral-pale:  #FFEEE3;
+    /* ลาเวนเดอร์ม่วง */
+    --purple:      #B084E9;
+    --purple-deep: #9866D9;
+    --purple-text: #5B3FA0;
+    --purple-pale: #F0E9FC;
+    /* เหลืองสดใส */
+    --gold:        #FFD166;
+    --gold-deep:   #F5B82E;
+    --gold-text:   #6B4E00;
+    --gold-pale:   #FFF6E0;
+    /* ชมพูโรส */
+    --pink:        #F76C9C;
+    --pink-deep:   #E84C82;
+    --pink-text:   #A8284F;
+    --pink-pale:   #FDE6EF;
+
+    /* นิวทรัล (ตัวอักษรน้ำเงินอมเทา ละมุนกว่าดำสนิท) */
+    --white: #FFFFFF;
+    --gray-50: #F7FBFE;
+    --gray-100: #EEF4F9;
+    --gray-200: #E1E9F0;
+    --gray-400: #93A3B5;
+    --gray-600: #5A6B7E;
+    --gray-800: #2B3A55;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+    --shadow-sm: 0 1px 3px rgba(45,58,85,0.06), 0 1px 2px rgba(45,58,85,0.05);
+    --shadow-md: 0 4px 14px rgba(45,58,85,0.08), 0 2px 6px rgba(45,58,85,0.05);
+    --shadow-lg: 0 12px 32px rgba(45,58,85,0.10), 0 4px 10px rgba(45,58,85,0.06);
+
+    /* Typography scale */
+    --fs-micro:  0.8125rem;
+    --fs-xs:     0.875rem;
+    --fs-sm:     0.9375rem;
+    --fs-base:   1rem;
+    --fs-nav:    1rem;
+    --fs-md:     1.125rem;
+    --fs-lg:     1.1875rem;
+    --fs-xl:     1.375rem;
+    --fs-2xl:    1.625rem;
+    --fs-3xl:    1.875rem;
+    --fs-hero:   2.5rem;
+    --sp-md:     1rem;
+    --sp-lg:     1.5rem;
+    --sp-xl:     2rem;
+    --sp-2xl:    2.5rem;
+    --lh-tight:   1.35;
+    --lh-snug:    1.5;
+    --lh-normal:  1.65;
+    --lh-relaxed: 1.75;
+
+    --nav-height: 60px;
+    --content-pad: 1rem;
+  }
+
+  html { scroll-behavior: smooth; font-size: 100%; -webkit-text-size-adjust: 100%; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+
+  body {
+    font-family: 'Sarabun', 'IBM Plex Sans Thai', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    line-height: var(--lh-normal);
+    font-size: var(--fs-base);
+  }
+
+  h1 { font-size: var(--fs-hero); font-weight: 700; line-height: var(--lh-tight); }
+  h2 { font-size: var(--fs-3xl);  font-weight: 700; line-height: var(--lh-snug);  }
+  h3 { font-size: var(--fs-xl);   font-weight: 600; line-height: var(--lh-snug);  }
+  h4 { font-size: var(--fs-md);   font-weight: 600; line-height: var(--lh-snug);  }
+
+  img, svg, video { max-width: 100%; height: auto; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* ===== NAV: ฟ้าสดใสแทนนาวีเข้ม ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(100deg, var(--blue) 0%, var(--teal) 100%);
+    border-bottom: 3px solid var(--gold);
+    padding: 0 var(--content-pad);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: var(--nav-height);
+    box-shadow: var(--shadow-md);
+  }
+
+  .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; min-width: 0; }
+  .nav-logo {
+    width: 36px; height: 36px;
+    background: var(--white);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(45,58,85,0.15);
+  }
+  .nav-logo svg { width: 20px; height: 20px; fill: var(--blue); }
+  .nav-title { color: var(--white); font-size: var(--fs-base); font-weight: 600; line-height: 1.3; min-width: 0; }
+  .nav-title span { display: block; font-size: var(--fs-xs); font-weight: 400; color: rgba(255,255,255,0.85); letter-spacing: 0.3px; }
+
+  .nav-toggle {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px; height: 44px;
+    padding: 10px;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .nav-toggle span {
+    display: block; height: 2px; width: 100%;
+    background: var(--white); border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .nav-links {
+    list-style: none;
+    position: absolute;
+    top: var(--nav-height);
+    left: 0;
+    right: 0;
+    background: var(--blue-deep);
+    border-bottom: 3px solid var(--gold);
+    box-shadow: var(--shadow-lg);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.5rem var(--content-pad) 0.75rem;
+    gap: 2px;
+    display: none;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a {
+    color: rgba(255,255,255,0.9); text-decoration: none; font-size: var(--fs-base); font-weight: 500;
+    padding: 12px 14px; border-radius: var(--radius-sm);
+    min-height: 44px; display: flex; align-items: center;
+    transition: color 0.2s, background 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.15); }
+  .nav-links a.active { color: var(--gold); font-weight: 600; }
+
+  .nav-links a.nav-home {
+    color: var(--gold-text); background: var(--gold); font-weight: 600;
+    gap: 6px; justify-content: center;
+  }
+  .nav-links a.nav-home:hover { color: var(--gold-text); background: var(--gold-deep); }
+
+  .nav-status {
+    display: none;
+    align-items: center; gap: 6px;
+    font-size: var(--fs-micro); color: var(--white);
+    background: rgba(255,255,255,0.18);
+    padding: 5px 12px; border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.3);
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .status-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--gold); animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  /* ===== HERO: ไล่สีฟ้า-ม่วง-เทียลสดใสแบบละมุน ===== */
+  .hero {
+    background: linear-gradient(135deg, #4DA8DA 0%, #6E9FE0 40%, #9B86E4 75%, #B084E9 100%);
+    padding: 2.5rem var(--content-pad) 2rem; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -80px; right: -80px;
+    width: min(400px, 70vw); height: min(400px, 70vw);
+    background: radial-gradient(circle, rgba(46,196,182,0.30) 0%, transparent 70%);
+    border-radius: 50%; pointer-events: none;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -60px; left: 10%;
+    width: min(300px, 55vw); height: min(300px, 55vw);
+    background: radial-gradient(circle, rgba(255,209,102,0.25) 0%, transparent 70%);
+    border-radius: 50%; pointer-events: none;
+  }
+  .hero-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.22); border: 1px solid rgba(255,255,255,0.45);
+    color: var(--white); font-size: var(--fs-micro); font-weight: 500;
+    padding: 5px 12px; border-radius: 20px; margin-bottom: 1.25rem; letter-spacing: 0.5px;
+  }
+  .hero h1 { color: var(--white); font-size: clamp(1.75rem, 5vw, 2.75rem); font-weight: 700; line-height: 1.3; margin-bottom: 0.75rem; }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero p { color: rgba(255,255,255,0.92); font-size: clamp(0.95rem, 2.5vw, 1.0625rem); max-width: 560px; margin-bottom: 2rem; line-height: 1.7; }
+
+  .search-wrap {
+    background: var(--white); border-radius: var(--radius-lg);
+    box-shadow: 0 8px 28px rgba(45,58,85,0.20);
+    display: flex; align-items: center; overflow: hidden;
+    max-width: 580px; border: 2px solid transparent; transition: border-color 0.2s;
+  }
+  .search-wrap:focus-within { border-color: var(--teal); }
+  .search-icon { padding: 0 10px 0 14px; color: var(--gray-400); flex-shrink: 0; display: flex; }
+  .search-input {
+    flex: 1; min-width: 0; padding: 14px 4px; font-size: var(--fs-base);
+    font-family: 'Sarabun', sans-serif; color: var(--gray-800);
+    border: none; outline: none; background: transparent;
+  }
+  .search-input::placeholder { color: var(--gray-400); }
+  .search-btn {
+    margin: 6px; padding: 10px 16px; min-height: 44px; background: var(--teal); color: var(--white);
+    font-size: var(--fs-sm); font-weight: 600; font-family: 'Sarabun', sans-serif;
+    border: none; border-radius: 8px; cursor: pointer;
+    transition: background 0.2s, transform 0.15s; white-space: nowrap; flex-shrink: 0;
+  }
+  .search-btn:hover { background: var(--teal-deep); }
+  .search-btn:active { transform: scale(0.97); }
+
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; margin-top: 2rem; }
+  .hero-stat { color: rgba(255,255,255,0.9); font-size: var(--fs-xs); }
+  .hero-stat strong { display: block; color: var(--white); font-size: 1.75rem; font-weight: 700; margin-bottom: 2px; }
+
+  /* ===== แถบสถานะ: พื้นขาวสะอาด ตัวอักษรเข้ม ===== */
+  .avail-bar {
+    background: var(--white); border-bottom: 1px solid var(--gray-200);
+    padding: 10px var(--content-pad); display: flex; gap: 0.75rem 1.5rem; align-items: center; flex-wrap: wrap;
+  }
+  .avail-label { color: var(--blue-text); font-size: var(--fs-micro); font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; }
+  .avail-items { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .avail-item {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--gray-50); border: 1px solid var(--gray-200);
+    border-radius: 20px; padding: 4px 12px; font-size: var(--fs-micro); color: var(--gray-800);
+  }
+  .avail-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .avail-dot.green { background: var(--teal); }
+  .avail-dot.amber { background: var(--gold-deep); }
+  .avail-dot.red { background: var(--pink); }
+
+  .main { max-width: 1100px; margin: 0 auto; padding: 2rem var(--content-pad); }
+
+  .section-block { margin-bottom: 2.5rem; }
+
+  .section-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    margin-bottom: 1.5rem; gap: 0.5rem 1rem; flex-wrap: wrap;
+  }
+  .section-head h2 {
+    font-size: var(--fs-xl); font-weight: 700; color: var(--gray-800);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .section-head h2::before {
+    content: ''; display: block; width: 4px; height: 20px;
+    background: linear-gradient(var(--blue), var(--teal)); border-radius: 2px; flex-shrink: 0;
+  }
+  .view-all { font-size: var(--fs-sm); color: var(--teal-deep); text-decoration: none; font-weight: 600; transition: color 0.2s; }
+  .view-all:hover { color: var(--teal); }
+  .section-note { font-size: var(--fs-xs); color: var(--gray-400); }
+
+  .filter-row { display: flex; gap: 8px; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .chip {
+    padding: 8px 16px; min-height: 40px; border-radius: 20px; font-size: var(--fs-sm); font-weight: 500;
+    font-family: 'Sarabun', sans-serif; border: 1.5px solid var(--gray-200);
+    background: var(--white); color: var(--gray-600); cursor: pointer; transition: all 0.2s;
+  }
+  .chip:hover { border-color: var(--teal); color: var(--teal-deep); background: var(--teal-pale); }
+  .chip.active { background: var(--teal); border-color: var(--teal); color: var(--white); }
+
+  .featured {
+    background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+    overflow: hidden; display: grid; grid-template-columns: 1fr;
+    border: 1px solid var(--gray-200);
+  }
+  .featured-thumb {
+    position: relative; min-height: 200px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .featured-thumb-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #4DA8DA 0%, #2EC4B6 60%, #B084E9 100%); }
+  .play-btn-lg {
+    position: relative; z-index: 2; width: 72px; height: 72px;
+    background: rgba(255,255,255,0.25); border: 2.5px solid rgba(255,255,255,0.8);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all 0.2s; backdrop-filter: blur(4px);
+  }
+  .play-btn-lg:hover { background: var(--gold); border-color: var(--gold); transform: scale(1.05); }
+  .play-btn-lg svg { fill: var(--white); width: 28px; height: 28px; margin-left: 4px; }
+  .play-btn-lg:hover svg { fill: var(--gold-text); }
+  .featured-duration {
+    position: absolute; bottom: 12px; right: 12px; z-index: 2;
+    background: rgba(45,58,85,0.7); color: var(--white); font-size: var(--fs-micro);
+    padding: 3px 8px; border-radius: 4px; font-weight: 600;
+  }
+  .featured-badge-cat {
+    position: absolute; top: 12px; left: 12px; z-index: 2;
+    background: var(--gold); color: var(--gold-text); font-size: 0.6875rem;
+    font-weight: 700; padding: 3px 10px; border-radius: 4px; letter-spacing: 0.5px;
+  }
+  .featured-info { padding: 1.5rem; display: flex; flex-direction: column; justify-content: center; gap: 0.75rem; }
+  .feat-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 4px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.3px; }
+  .badge-teal { background: var(--teal-pale); color: var(--teal-text); }
+  .badge-navy { background: var(--blue-pale); color: var(--blue-text); }
+  .badge-gold { background: var(--gold-pale); color: var(--gold-text); }
+  .feat-title { font-size: var(--fs-xl); font-weight: 700; color: var(--gray-800); line-height: 1.4; }
+  .feat-desc { font-size: var(--fs-sm); color: var(--gray-600); line-height: 1.7; }
+  .feat-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+  .tag { font-size: 0.72rem; color: var(--teal-text); background: var(--teal-pale); padding: 2px 8px; border-radius: 4px; font-weight: 500; }
+  .feat-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal); color: var(--white); font-size: var(--fs-sm); font-weight: 600;
+    font-family: 'Sarabun', sans-serif; padding: 12px 22px; min-height: 44px; border-radius: var(--radius-sm);
+    border: none; cursor: pointer; transition: background 0.2s, transform 0.15s;
+    text-decoration: none; width: fit-content; margin-top: 4px;
+  }
+  .feat-btn:hover { background: var(--teal-deep); }
+  .feat-btn:active { transform: scale(0.97); }
+  .feat-btn svg { width: 16px; height: 16px; fill: var(--white); }
+
+  .video-grid {
+    display: grid; grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .video-card {
+    background: var(--white); border-radius: var(--radius-lg);
+    border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);
+    overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;
+  }
+  .video-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--teal); }
+  .card-thumb {
+    position: relative; height: 148px;
+    display: flex; align-items: center; justify-content: center; overflow: hidden;
+  }
+  .card-thumb-bg { position: absolute; inset: 0; }
+  /* พื้นการ์ดวิดีโอไล่หลากสีสดใส แต่ละใบไม่ซ้ำ */
+  .bg-1 { background: linear-gradient(135deg, #4DA8DA, #2EC4B6); }
+  .bg-2 { background: linear-gradient(135deg, #2EC4B6, #7FD8A0); }
+  .bg-3 { background: linear-gradient(135deg, #5B9BE8, #4DA8DA); }
+  .bg-4 { background: linear-gradient(135deg, #B084E9, #7F8FE6); }
+  .bg-5 { background: linear-gradient(135deg, #FF9F68, #FFB877); }
+  .bg-6 { background: linear-gradient(135deg, #F76C9C, #FF9FAE); }
+  .card-icon {
+    position: relative; z-index: 2; width: 48px; height: 48px;
+    background: rgba(255,255,255,0.25); border: 1.5px solid rgba(255,255,255,0.6);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.2s;
+  }
+  .video-card:hover .card-icon { background: var(--white); border-color: var(--white); transform: scale(1.08); }
+  .card-icon svg { width: 22px; height: 22px; fill: var(--white); margin-left: 3px; }
+  .video-card:hover .card-icon svg { fill: var(--blue); }
+  .card-dur {
+    position: absolute; bottom: 8px; right: 8px; z-index: 2;
+    background: rgba(45,58,85,0.7); color: var(--white); font-size: 0.6875rem;
+    font-weight: 700; padding: 2px 6px; border-radius: 3px;
+  }
+  .card-cat { position: absolute; top: 8px; left: 8px; z-index: 2; font-size: 0.65rem; font-weight: 700; padding: 2px 8px; border-radius: 3px; letter-spacing: 0.3px; }
+  .cat-overview { background: var(--gold); color: var(--gold-text); }
+  .cat-service { background: var(--pink); color: var(--white); }
+  .cat-database { background: var(--blue); color: var(--white); }
+  .cat-guide { background: var(--purple); color: var(--white); }
+  .card-body { padding: 14px 16px 16px; }
+  .card-title {
+    font-size: var(--fs-md); font-weight: 700; color: var(--gray-800); line-height: 1.45;
+    margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .card-desc {
+    font-size: var(--fs-xs); color: var(--gray-600); line-height: 1.6;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+    overflow: hidden; margin-bottom: 10px;
+  }
+  .card-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .card-views { font-size: var(--fs-xs); color: var(--gray-400); display: flex; align-items: center; gap: 4px; }
+  .card-views svg { width: 13px; height: 13px; fill: var(--gray-400); flex-shrink: 0; }
+  .watch-btn {
+    font-size: var(--fs-xs); font-weight: 600; color: var(--teal-deep);
+    font-family: 'Sarabun', sans-serif; background: none; border: none;
+    cursor: pointer; padding: 4px 0; transition: color 0.2s; text-decoration: none;
+  }
+  .watch-btn:hover { color: var(--teal); text-decoration: underline; }
+
+  .db-section { margin-bottom: 2.5rem; }
+  .db-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+  /* การ์ดฐานข้อมูล: แต่ละหมวดมีสีประจำ + แถบบนสี */
+  .db-card {
+    background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--gray-200);
+    border-top: 4px solid var(--gray-200);
+    padding: 1.5rem; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: var(--shadow-sm); cursor: pointer; transition: all 0.2s;
+  }
+  .db-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+  .db-card.c-coral  { border-top-color: var(--coral); }
+  .db-card.c-teal   { border-top-color: var(--teal); }
+  .db-card.c-blue   { border-top-color: var(--blue); }
+  .db-card.c-purple { border-top-color: var(--purple); }
+  .db-icon { width: 48px; height: 48px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1.375rem; }
+  .db-icon.blue { background: var(--blue-pale); }
+  .db-icon.green { background: var(--teal-pale); }
+  .db-icon.orange { background: var(--coral-pale); }
+  .db-icon.purple { background: var(--purple-pale); }
+  .db-name { font-size: var(--fs-base); font-weight: 700; color: var(--gray-800); }
+  .db-desc { font-size: var(--fs-xs); color: var(--gray-600); line-height: 1.55; }
+  .db-count { font-size: var(--fs-micro); font-weight: 600; margin-top: auto; display: flex; align-items: center; gap: 4px; }
+  .db-card.c-coral  .db-count { color: var(--coral-text); }
+  .db-card.c-teal   .db-count { color: var(--teal-text); }
+  .db-card.c-blue   .db-count { color: var(--blue-text); }
+  .db-card.c-purple .db-count { color: var(--purple-text); }
+
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr)); gap: 1rem; margin-bottom: 2.5rem; }
+  .service-item {
+    background: var(--white); border-radius: var(--radius-lg); border: 1px solid var(--gray-200);
+    padding: 1.25rem 0.75rem; display: flex; flex-direction: column; align-items: center;
+    gap: 8px; cursor: pointer; text-align: center; transition: all 0.2s; box-shadow: var(--shadow-sm);
+    min-height: 44px;
+  }
+  .service-item:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+  .svc-icon {
+    width: 44px; height: 44px; border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center; font-size: 1.25rem; transition: transform 0.2s;
+  }
+  .service-item:hover .svc-icon { transform: scale(1.12); }
+  /* บริการแต่ละอันสลับสีพาสเทล วนหลากสี */
+  .service-item:nth-child(6n+1) .svc-icon { background: var(--blue-pale); }
+  .service-item:nth-child(6n+1):hover { border-color: var(--blue); }
+  .service-item:nth-child(6n+2) .svc-icon { background: var(--teal-pale); }
+  .service-item:nth-child(6n+2):hover { border-color: var(--teal); }
+  .service-item:nth-child(6n+3) .svc-icon { background: var(--coral-pale); }
+  .service-item:nth-child(6n+3):hover { border-color: var(--coral); }
+  .service-item:nth-child(6n+4) .svc-icon { background: var(--purple-pale); }
+  .service-item:nth-child(6n+4):hover { border-color: var(--purple); }
+  .service-item:nth-child(6n+5) .svc-icon { background: var(--gold-pale); }
+  .service-item:nth-child(6n+5):hover { border-color: var(--gold-deep); }
+  .service-item:nth-child(6n+6) .svc-icon { background: var(--pink-pale); }
+  .service-item:nth-child(6n+6):hover { border-color: var(--pink); }
+  .svc-name { font-size: var(--fs-sm); font-weight: 600; color: var(--gray-800); line-height: 1.4; }
+
+  /* ===== FOOTER: ม่วงลาเวนเดอร์ละมุนแทนน้ำเงินทึบ ===== */
+  footer {
+    background: #3A4FA0;
+    color: rgba(255,255,255,0.88);
+    padding: var(--sp-xl) var(--content-pad) var(--sp-md);
+    border-top: none;
+    text-align: left;
+    font-size: inherit;
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--sp-lg);
+    margin-bottom: var(--sp-xl);
+  }
+  .footer-brand h3 { color: white; font-size: var(--fs-lg); font-weight: 700; margin-bottom: 9px; }
+  .footer-brand p { font-size: var(--fs-sm); opacity: 0.82; line-height: var(--lh-relaxed); margin-bottom: var(--sp-md); }
+  .footer-col h4 { color: white; font-size: var(--fs-base); font-weight: 700; margin-bottom: 10px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 7px; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.78); font-size: var(--fs-sm); text-decoration: none; cursor: pointer;
+    line-height: var(--lh-snug); display: flex; align-items: center; padding: 2px 0; min-height: 32px;
+    transition: color 0.3s ease;
+  }
+  .footer-col ul li a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: var(--sp-lg); padding-bottom: var(--sp-md);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: var(--sp-md); font-size: var(--fs-micro); color: rgba(255,255,255,0.7);
+  }
+  .footer-bottom-content { display: flex; justify-content: center; }
+  .footer-bottom-content span { color: rgba(255,255,255,0.7); font-size: var(--fs-micro); line-height: var(--lh-snug); }
+  .footer-bottom-links { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .footer-bottom-links a { color: rgba(255,255,255,0.78); font-size: var(--fs-micro); text-decoration: none; transition: color 0.3s ease; font-weight: 500; }
+  .footer-bottom-links a:hover { color: var(--gold); text-decoration: underline; }
+  .footer-bottom-links .divider { color: rgba(255,255,255,0.4); font-weight: 300; }
+
+  .social-links { display: flex; gap: 8px; margin-top: 12px; }
+  .social-btn {
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); color: white;
+    width: 44px; height: 44px; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 1rem;
+    text-decoration: none; transition: background 0.3s ease;
+  }
+  .social-btn:hover { background: rgba(255,255,255,0.28); }
+
+  .open-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(46,196,182,0.25); border: 1px solid rgba(46,196,182,0.5); color: #C7F5EE;
+    padding: 4px 10px; border-radius: 20px; font-size: var(--fs-xs); margin-top: 9px;
+  }
+  .open-dot { width: 7px; height: 7px; background: var(--teal); border-radius: 50%; flex-shrink: 0; }
+
+  @media (min-width: 36.0625rem) {
+    :root { --content-pad: 1.5rem; }
+
+    .nav-title { font-size: var(--fs-base); }
+    .nav-status { display: flex; }
+
+    .section-head h2 { font-size: var(--fs-2xl); }
+
+    .hero { padding: 3.5rem var(--content-pad) 3rem; }
+    .hero-stats { gap: 2rem; }
+
+    .main { padding: 2.5rem var(--content-pad); }
+
+    .video-grid { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+    .db-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .footer-grid { grid-template-columns: 1fr 1fr; gap: var(--sp-lg); }
+  }
+
+  @media (min-width: 62.0625rem) {
+    :root { --content-pad: 2rem; }
+
+    .section-head h2 { font-size: var(--fs-3xl); }
+
+    .nav-toggle { display: none; }
+    .nav-links {
+      position: static;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      background: transparent;
+      border-bottom: none;
+      box-shadow: none;
+      padding: 0;
+      gap: 0;
+    }
+    .nav-links a {
+      font-size: var(--fs-nav); padding: 6px 14px; min-height: 0;
+    }
+    .nav-links a:hover { background: rgba(255,255,255,0.15); }
+
+    .featured { grid-template-columns: 1fr minmax(0, 380px); }
+    .featured-thumb { min-height: 260px; }
+    .featured-info { padding: 2rem; }
+
+    .db-grid { grid-template-columns: repeat(auto-fill, minmax(13.75rem, 1fr)); }
+
+    .services-grid { grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); }
+
+    .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  }
+
+  @media (min-width: 87.5rem) {
+    .footer-grid { grid-template-columns: 2.5fr 1fr 1fr 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+    </div>
+    <div class="nav-title">
+      ห้องสมุดศูนย์แพทย์ศาสตร์ศึกษา
+      <span>01</span>
+    </div>
+  </a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="01" class="nav-home">🏠 หน้าแรก</a></li>
+    <li><a href="#videos" class="active">วิดีโอแนะนำ</a></li>
+    <li><a href="#databases">ฐานข้อมูล</a></li>
+    <li><a href="#services">บริการ</a></li>
+    <li><a href="#contact">ติดต่อ</a></li>
+  </ul>
+
+  <div class="nav-status">
+    <div class="status-dot"></div>
+    เปิดให้บริการ 08:00–20:00
+  </div>
+
+  <button class="nav-toggle" id="navToggle" type="button"
+          aria-label="เปิด/ปิดเมนู" aria-controls="navLinks" aria-expanded="false"
+          onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="avail-bar">
+  <div class="avail-label">สถานะพื้นที่แบบ Real-time</div>
+  <div class="avail-items">
+    <div class="avail-item"><div class="avail-dot green"></div>ที่นั่งอ่านหนังสือ (ว่าง 18/30)</div>
+    <div class="avail-item"><div class="avail-dot amber"></div>ห้องศึกษากลุ่ม A (ไม่ว่าง)</div>
+    <div class="avail-item"><div class="avail-dot green"></div>ห้องศึกษากลุ่ม B (ว่าง)</div>
+    <div class="avail-item"><div class="avail-dot green"></div>คอมพิวเตอร์ (ว่าง 6/10)</div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      ดิจิทัลเลิร์นนิ่ง · ทุกที่ ทุกเวลา
+    </div>
+    <h1>เรียนรู้การใช้งาน<br><em>ห้องสมุดได้ทันที</em></h1>
+    <p>วิดีโอแนะนำการใช้งานสำหรับแพทย์ แพทย์ประจำบ้าน นักศึกษา และบุคลากรทางการแพทย์ เข้าถึงฐานข้อมูลและทรัพยากรการเรียนรู้ได้อย่างรวดเร็ว</p>
+    <div class="search-wrap">
+      <div class="search-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </div>
+      <input class="search-input" type="text" placeholder="ค้นหาวิดีโอ เช่น UpToDate, PubMed, การยืม-คืน..." id="searchInput" aria-label="ค้นหาวิดีโอ">
+      <button class="search-btn" onclick="doSearch()">ค้นหา</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong>24</strong>วิดีโอแนะนำ</div>
+      <div class="hero-stat"><strong>4</strong>ฐานข้อมูลหลัก</div>
+      <div class="hero-stat"><strong>3–7<small style="font-size:1rem">นาที</small></strong>ต่อวิดีโอ</div>
+    </div>
+  </div>
+</section>
+
+<main class="main">
+
+  <section id="videos" class="section-block">
+    <div class="section-head">
+      <h2>วิดีโอแนะนำหลัก</h2>
+      <a href="#" class="view-all">ดูทั้งหมด →</a>
+    </div>
+    <div class="featured">
+      <div class="featured-thumb">
+        <div class="featured-thumb-bg"></div>
+        <div class="featured-badge-cat">ภาพรวม</div>
+        <div class="play-btn-lg" onclick="playVideo('featured')">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="featured-duration">5:30</div>
+      </div>
+      <div class="featured-info">
+        <div class="feat-meta">
+          <span class="badge badge-teal">ภาพรวมห้องสมุด</span>
+          <span class="badge badge-gold">แนะนำสำหรับผู้ใหม่</span>
+        </div>
+        <h3 class="feat-title">แนะนำภาพรวมห้องสมุดศูนย์แพทย์ศาสตร์ศึกษา</h3>
+        <p class="feat-desc">เรียนรู้บทบาท บริการ และทรัพยากรทั้งหมดของห้องสมุด ตั้งแต่พื้นที่การเรียนรู้ ฐานข้อมูลทางการแพทย์ ไปจนถึงการติดต่อบรรณารักษ์</p>
+        <div class="feat-tags">
+          <span class="tag">แพทย์</span>
+          <span class="tag">นักศึกษาแพทย์</span>
+          <span class="tag">บุคลากร</span>
+          <span class="tag">คำบรรยายภาษาไทย</span>
+        </div>
+        <a href="#" class="feat-btn">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          เริ่มรับชม
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-block">
+    <div class="section-head">
+      <h2>วิดีโอทั้งหมด</h2>
+      <span class="section-note" id="videoCount">แสดง 6 รายการ</span>
+    </div>
+    <div class="filter-row" id="filterRow">
+      <button class="chip active" onclick="filterVideos('all', this)">ทั้งหมด</button>
+      <button class="chip" onclick="filterVideos('overview', this)">ภาพรวม</button>
+      <button class="chip" onclick="filterVideos('service', this)">บริการห้องสมุด</button>
+      <button class="chip" onclick="filterVideos('database', this)">ฐานข้อมูล</button>
+      <button class="chip" onclick="filterVideos('guide', this)">คู่มือการใช้งาน</button>
+    </div>
+    <div class="video-grid" id="videoGrid">
+      <div class="video-card" data-cat="overview">
+        <div class="card-thumb"><div class="card-thumb-bg bg-1"></div><div class="card-cat cat-overview">ภาพรวม</div><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="card-dur">4:15</div></div>
+        <div class="card-body"><h4 class="card-title">แนะนำพื้นที่และบริการห้องสมุด</h4><p class="card-desc">ทัวร์ห้องสมุด ที่นั่งอ่านหนังสือ ห้องศึกษากลุ่ม และอุปกรณ์ต่างๆ</p><div class="card-meta"><div class="card-views"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>1,248 ครั้ง</div><a href="#" class="watch-btn">รับชม →</a></div></div>
+      </div>
+      <div class="video-card" data-cat="service">
+        <div class="card-thumb"><div class="card-thumb-bg bg-2"></div><div class="card-cat cat-service">บริการ</div><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="card-dur">5:45</div></div>
+        <div class="card-body"><h4 class="card-title">ขั้นตอนการยืม-คืนทรัพยากร</h4><p class="card-desc">วิธีการยืมและคืนหนังสือ นิตยสาร และสื่อการเรียนรู้อย่างถูกต้อง</p><div class="card-meta"><div class="card-views"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>987 ครั้ง</div><a href="#" class="watch-btn">รับชม →</a></div></div>
+      </div>
+      <div class="video-card" data-cat="database">
+        <div class="card-thumb"><div class="card-thumb-bg bg-3"></div><div class="card-cat cat-database">ฐานข้อมูล</div><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="card-dur">6:20</div></div>
+        <div class="card-body"><h4 class="card-title">การใช้งาน UpToDate สำหรับการตัดสินใจทางคลินิก</h4><p class="card-desc">สืบค้นโรค การวินิจฉัย และแนวทางการรักษาจากฐานข้อมูลชั้นนำ</p><div class="card-meta"><div class="card-views"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>2,156 ครั้ง</div><a href="#" class="watch-btn">รับชม →</a></div></div>
+      </div>
+      <div class="video-card" data-cat="database">
+        <div class="card-thumb"><div class="card-thumb-bg bg-4"></div><div class="card-cat cat-database">ฐานข้อมูล</div><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="card-dur">7:00</div></div>
+        <div class="card-body"><h4 class="card-title">PubMed & MeSH Terms สำหรับนักวิจัย</h4><p class="card-desc">การสืบค้นบทความวิจัย การใช้คำค้น MeSH Terms และ PubMed LinkOut</p><div class="card-meta"><div class="card-views"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>1,803 ครั้ง</div><a href="#" class="watch-btn">รับชม →</a></div></div>
+      </div>
+      <div class="video-card" data-cat="guide">
+        <div class="card-thumb"><div class="card-thumb-bg bg-5"></div><div class="card-cat cat-guide">คู่มือ</div><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="card-dur">4:50</div></div>
+        <div class="card-body"><h4 class="card-title">E-Library การอ่านและดาวน์โหลดหนังสือออนไลน์</h4><p class="card-desc">เข้าถึงหนังสืออิเล็กทรอนิกส์ทางการแพทย์ตามสิทธิ์ผู้ใช้</p><div class="card-meta"><div class="card-views"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>1,421 ครั้ง</div><a href="#" class="watch-btn">รับชม →</a></div></div>
+      </div>
+      <div class="video-card" data-cat="service">
+        <div class="card-thumb"><div class="card-thumb-bg bg-6"></div><div class="card-cat cat-service">บริการ</div><div class="card-icon"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><div class="card-dur">3:30</div></div>
+        <div class="card-body"><h4 class="card-title">การจองห้องศึกษากลุ่มและบริการอื่น</h4><p class="card-desc">ขั้นตอนการจองพื้นที่ ระเบียบการใช้บริการ และการติดต่อบรรณารักษ์</p><div class="card-meta"><div class="card-views"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>765 ครั้ง</div><a href="#" class="watch-btn">รับชม →</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="db-section" id="databases">
+    <div class="section-head">
+      <h2>ฐานข้อมูลทางการแพทย์</h2>
+      <a href="#" class="view-all">ดูคู่มือทั้งหมด →</a>
+    </div>
+    <div class="db-grid">
+      <div class="db-card c-coral"><div class="db-icon orange">📚</div><div class="db-name">E-Library</div><div class="db-desc">หนังสืออิเล็กทรอนิกส์ทางการแพทย์ ค้นหาและอ่านออนไลน์</div><div class="db-count">▶ 4 วิดีโอแนะนำ</div></div>
+      <div class="db-card c-teal"><div class="db-icon green">🩺</div><div class="db-name">UpToDate</div><div class="db-desc">ฐานข้อมูลเพื่อการตัดสินใจทางคลินิกแบบ Evidence-based</div><div class="db-count">▶ 5 วิดีโอแนะนำ</div></div>
+      <div class="db-card c-blue"><div class="db-icon blue">🔬</div><div class="db-name">PubMed</div><div class="db-desc">สืบค้นบทความวิจัยทางการแพทย์ พร้อม LinkOut เข้าถึง Full Text</div><div class="db-count">▶ 6 วิดีโอแนะนำ</div></div>
+      <div class="db-card c-purple"><div class="db-icon purple">📖</div><div class="db-name">OPAC</div><div class="db-desc">ค้นหาหนังสือและวารสารในห้องสมุดผ่านระบบออนไลน์</div><div class="db-count">▶ 3 วิดีโอแนะนำ</div></div>
+    </div>
+  </section>
+
+  <section id="services" class="section-block">
+    <div class="section-head"><h2>บริการห้องสมุด</h2></div>
+    <div class="services-grid">
+      <div class="service-item"><div class="svc-icon"><span>📗</span></div><div class="svc-name">ยืม-คืนทรัพยากร</div></div>
+      <div class="service-item"><div class="svc-icon"><span>🏫</span></div><div class="svc-name">จองห้องกลุ่ม</div></div>
+      <div class="service-item"><div class="svc-icon"><span>💻</span></div><div class="svc-name">Wi-Fi / อินเทอร์เน็ต</div></div>
+      <div class="service-item"><div class="svc-icon"><span>🖨️</span></div><div class="svc-name">พิมพ์ / สแกน</div></div>
+      <div class="service-item"><div class="svc-icon"><span>👩‍💼</span></div><div class="svc-name">ปรึกษาบรรณารักษ์</div></div>
+      <div class="service-item"><div class="svc-icon"><span>📋</span></div><div class="svc-name">ระเบียบห้องสมุด</div></div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <h3>📚 ห้องสมุดศูนย์แพทย์ศาสตร์ศึกษา</h3>
+        <p>ห้องสมุดศูนย์แพทย์ศาสตร์ศึกษาชั้นคลินิก 01 สนับสนุนการเรียนการสอน วิจัย และการดูแลผู้ป่วย</p>
+        <div class="open-badge">
+          <div class="open-dot"></div>
+          เปิดให้บริการ จันทร์–ศุกร์ 08:00–20:00
+        </div>
+        <div class="social-links">
+          <a class="social-btn" href="#" aria-label="Facebook">📘</a>
+          <a class="social-btn" href="#" aria-label="Line">💬</a>
+          <a class="social-btn" href="mailto:library@sanpasit.go.th" aria-label="Email">📧</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>ทรัพยากร</h4>
+        <ul>
+          <li><a href="#">E-Library</a></li>
+          <li><a href="#">UpToDate</a></li>
+          <li><a href="#">PubMed</a></li>
+          <li><a href="#">OPAC</a></li>
+          <li><a href="#">หนังสือเข้าใหม่</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>บริการ</h4>
+        <ul>
+          <li><a href="#">ยืม–คืนทรัพยากร</a></li>
+          <li><a href="#">จองห้องศึกษากลุ่ม</a></li>
+          <li><a href="#">Wi-Fi / อินเทอร์เน็ต</a></li>
+          <li><a href="#">พิมพ์ / สแกน</a></li>
+          <li><a href="#">ปรึกษาบรรณารักษ์</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>ติดต่อเรา</h4>
+        <ul>
+          <li><a href="tel:045319200">📞 045-319200 ต่อ XXXX</a></li>
+          <li><a href="mailto:library@sanpasit.go.th">✉️ library@sanpasit.go.th</a></li>
+          <li><a href="#">📍 01</a></li>
+          <li><a>จ–ศ 08:00–20:00 น.</a></li>
+          <li><a>ส–อา ปิดให้บริการ</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <span>© 2568 ห้องสมุดศูนย์แพทย์ศาสตร์ศึกษา 01| Digital Learning Platform v1.0</span>
+      </div>
+      <div class="footer-bottom-links">
+        <a href="#privacy-policy">นโยบายความเป็นส่วนตัว</a>
+        <span class="divider" aria-hidden="true">|</span>
+        <a href="#pdpa">PDPA</a>
+        <span class="divider" aria-hidden="true">|</span>
+        <a href="#sitemap">แผนผังเว็บไซต์</a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+function filterVideos(cat, btn) {
+  document.querySelectorAll('#filterRow .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  const cards = document.querySelectorAll('#videoGrid .video-card');
+  let visible = 0;
+  cards.forEach(card => {
+    if (cat === 'all' || card.dataset.cat === cat) {
+      card.style.display = '';
+      visible++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+  document.getElementById('videoCount').textContent = 'แสดง ' + visible + ' รายการ';
+}
+
+function doSearch() {
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  if (!q) return;
+  const cards = document.querySelectorAll('#videoGrid .video-card');
+  let found = 0;
+  cards.forEach(card => {
+    const title = card.querySelector('.card-title').textContent.toLowerCase();
+    const desc = card.querySelector('.card-desc').textContent.toLowerCase();
+    if (title.includes(q) || desc.includes(q)) {
+      card.style.display = '';
+      found++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+  document.querySelectorAll('#filterRow .chip').forEach(c => c.classList.remove('active'));
+  document.getElementById('videoCount').textContent = 'ค้นหา "' + q + '" พบ ' + found + ' รายการ';
+  document.getElementById('videos').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+document.getElementById('searchInput').addEventListener('keypress', e => {
+  if (e.key === 'Enter') doSearch();
+});
+
+function playVideo(id) {
+  alert('▶ กำลังเปิดวิดีโอ: แนะนำภาพรวมห้องสมุดศูนย์แพทย์ศาสตร์ศึกษา\n\n(ในระบบจริงจะเชื่อมต่อกับ Video Player)');
+}
+
+function toggleNav() {
+  const links = document.getElementById('navLinks');
+  const btn = document.getElementById('navToggle');
+  const isOpen = links.classList.toggle('open');
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+
+document.querySelectorAll('#navLinks a').forEach(a => {
+  a.addEventListener('click', () => {
+    const links = document.getElementById('navLinks');
+    if (links.classList.contains('open')) {
+      links.classList.remove('open');
+      document.getElementById('navToggle').setAttribute('aria-expanded', 'false');
+    }
+  });
+});
+</script>
+</body>
+</html>
