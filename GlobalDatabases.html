@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+<title>ฐานข้อมูลต่างประเทศ — ห้องสมุดศูนย์แพทย์ศาสตร์ฯ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ===== GLOBAL STYLES ===== */
+  *, *::before, *::after { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+  }
+
+  :root {
+    /* 🔵 BLUE PALETTE (Primary - Medical Trust) */
+    --navy: #1E5A9F;           /* Dark Professional Blue */
+    --navy-mid: #2B6AB8;       /* Medium Blue */
+    --navy-light: #4A8DD8;     /* Light Blue */
+    --sky: #5BACED;            /* Sky Blue */
+    --sky-light: #E0F4FF;      /* Very Light Blue */
+    --blue-ultra-light: #F0F8FF; /* Ultra Light Blue */
+    
+    /* 🌿 TEAL PALETTE (Secondary - Healing & Wellness) */
+    --teal: #16A398;           /* Modern Teal */
+    --teal-mid: #1DB89D;       /* Medium Teal */
+    --teal-light: #D8F5F1;     /* Light Teal */
+    --teal-ultra-light: #EBF9F7; /* Ultra Light Teal */
+    
+    /* 🔴 CORAL/RED PALETTE (Alert & Energy) */
+    --coral: #FF6B6B;          /* Vibrant Coral */
+    --coral-dark: #FF5252;     /* Dark Coral */
+    --coral-light: #FFE5E5;    /* Light Coral */
+    --coral-ultra-light: #FFF0F0; /* Ultra Light Coral */
+    
+    /* 💚 GREEN PALETTE (Success & Growth) */
+    --green: #2DB679;          /* Fresh Green */
+    --green-dark: #1FA869;     /* Dark Green */
+    --green-light: #D9F5EC;    /* Light Green */
+    --green-ultra-light: #EBF9F5; /* Ultra Light Green */
+    
+    /* 🟠 GOLD PALETTE (Warmth & Premium) */
+    --gold: #F7A500;           /* Warm Gold */
+    --gold-dark: #E59600;      /* Dark Gold */
+    --gold-light: #FEF4E0;     /* Light Gold */
+    --gold-ultra-light: #FFFAF0; /* Ultra Light Gold */
+    
+    /* 🟣 PURPLE PALETTE (Creative & Premium) */
+    --purple: #8B5CF6;         /* Vibrant Purple */
+    --purple-dark: #7C3AED;    /* Dark Purple */
+    --purple-light: #E9D5FF;   /* Light Purple */
+    --purple-ultra-light: #F5F3FF; /* Ultra Light Purple */
+    
+    /* 🩵 CYAN PALETTE (Modern & Fresh) */
+    --cyan: #06B6D4;           /* Vibrant Cyan */
+    --cyan-dark: #0891B2;      /* Dark Cyan */
+    --cyan-light: #CFFAFE;     /* Light Cyan */
+    --cyan-ultra-light: #ECFDFD; /* Ultra Light Cyan */
+    
+    /* 🟡 AMBER PALETTE (Warm & Friendly) */
+    --amber: #F59E0B;          /* Warm Amber */
+    --amber-dark: #D97706;     /* Dark Amber */
+    --amber-light: #FEF3C7;    /* Light Amber */
+    --amber-ultra-light: #FFFBEB; /* Ultra Light Amber */
+    
+    /* 🔵 INDIGO PALETTE (Professional & Deep) */
+    --indigo: #4F46E5;         /* Deep Indigo */
+    --indigo-dark: #4338CA;    /* Dark Indigo */
+    --indigo-light: #E0E7FF;   /* Light Indigo */
+    --indigo-ultra-light: #F0F4FF; /* Ultra Light Indigo */
+    
+    /* 🩶 NEUTRAL COLORS (Text & Backgrounds) */
+    --bg: #F8FAFD;             /* Background */
+    --bg-secondary: #F1F5F9;   /* Secondary Background */
+    --bg-tertiary: #E8ECEF;    /* Tertiary Background */
+    --white: #FFFFFF;          /* White */
+    --text: #1A3A4A;           /* Dark Text */
+    --text-muted: #5A7585;     /* Muted Text */
+    --text-light: #8A9FAE;     /* Light Text */
+    --border: #D8E5F0;         /* Border Color */
+    --border-light: #EDF3F8;   /* Light Border */
+    --border-ultra-light: #F5F8FB; /* Ultra Light Border */
+    
+    /* ✨ SPECIAL STATUS COLORS */
+    --success: #2DB679;        /* Success (Green) */
+    --warning: #F59E0B;        /* Warning (Amber) */
+    --danger: #FF6B6B;         /* Danger (Coral) */
+    --info: #5BACED;           /* Info (Sky Blue) */
+    
+    /* 🎨 RADIUS & EFFECTS */
+    --radius: 10px;
+    --radius-lg: 16px;
+    --shadow: 0 2px 12px rgba(30,90,159,0.1);
+    --shadow-hover: 0 8px 28px rgba(30,90,159,0.2);
+    
+    /* Footer variables */
+    --fs-micro:  0.75rem;
+    --fs-xs:     0.8125rem;
+    --fs-sm:     0.875rem;
+    --fs-base:   1rem;
+    --fs-lg:     1.125rem;
+    --fs-xl:     1.25rem;
+    --sp-xs:     0.5rem;
+    --sp-sm:     0.75rem;
+    --sp-md:     1rem;
+    --sp-lg:     1.5rem;
+    --sp-xl:     2rem;
+    --sp-2xl:    2.5rem;
+    --lh-snug:    1.5;
+    --lh-relaxed: 1.75;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Sarabun', 'IBM Plex Sans Thai', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ===== NAVIGATION BAR STYLES (MOBILE-FIRST) ===== */
+  .site-header {
+    background: linear-gradient(135deg, #1E5A9F 0%, #2B6AB8 50%, #4A8DD8 100%);
+    color: white;
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(30,90,159,0.15);
+    width: 100%;
+  }
+
+  /* Logo/Brand Section */
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    padding: clamp(0.75rem, 3vw, 1rem) clamp(0.75rem, 5vw, 2rem);
+    text-decoration: none;
+    color: white;
+    font-size: clamp(1rem, 3vw, 1.125rem);
+    font-weight: 700;
+    gap: clamp(0.5rem, 2vw, 0.75rem);
+  }
+
+  .navbar-brand:hover {
+    color: rgba(255,255,255,0.9);
+  }
+
+  .navbar-logo {
+    width: clamp(2rem, 8vw, 2.5rem);
+    height: clamp(2rem, 8vw, 2.5rem);
+    background: rgba(255,255,255,0.15);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1rem, 3vw, 1.25rem);
+    flex-shrink: 0;
+  }
+
+  .navbar-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .navbar-title {
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .navbar-subtitle {
+    font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+    color: rgba(255,255,255,0.7);
+    line-height: 1.2;
+  }
+
+  /* Navigation Menu */
+  .navbar-menu {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    background: rgba(0,0,0,0.1);
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding: clamp(0.5rem, 2vw, 0.75rem) 0;
+  }
+
+  .navbar-menu.active {
+    display: flex;
+  }
+
+  .navbar-menu a,
+  .navbar-menu .nav-divider {
+    padding: clamp(0.6rem, 2vw, 0.75rem) clamp(0.75rem, 5vw, 2rem);
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .navbar-menu a:hover {
+    background: rgba(255,255,255,0.1);
+    color: white;
+    padding-left: clamp(1rem, 5vw, 2.25rem);
+  }
+
+  .navbar-menu .nav-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    padding: 0;
+    cursor: default;
+  }
+
+  .navbar-menu .nav-divider:hover {
+    background: rgba(255,255,255,0.1);
+    padding: 0;
+  }
+
+  /* Hamburger Toggle Button */
+  .navbar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: clamp(0.5rem, 2vw, 0.75rem);
+    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    transition: all 0.2s;
+    margin-left: auto;
+  }
+
+  .navbar-toggle:hover {
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+  }
+
+  /* Desktop Navigation */
+  @media (min-width: 993px) {
+    .navbar-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .navbar-menu {
+      display: flex !important;
+      flex-direction: row;
+      width: auto;
+      background: transparent;
+      border-top: none;
+      padding: 0;
+      gap: clamp(0.5rem, 2vw, 0.75rem);
+    }
+
+    .navbar-menu a,
+    .navbar-menu .nav-divider {
+      padding: clamp(0.75rem, 1.5vw, 1rem) clamp(0.75rem, 1vw, 1rem);
+      border-radius: 4px;
+    }
+
+    .navbar-menu a:hover {
+      background: rgba(255,255,255,0.15);
+      padding-left: clamp(0.75rem, 1vw, 1rem);
+    }
+
+    .navbar-menu .nav-divider {
+      width: 1px;
+      height: auto;
+      min-height: 1.5rem;
+      padding: 0;
+      margin: 0 clamp(0.25rem, 0.5vw, 0.5rem);
+    }
+
+    .navbar-toggle {
+      display: none;
+    }
+
+    .navbar-brand {
+      padding: clamp(1rem, 2vw, 1.25rem) clamp(1.5rem, 3vw, 2rem);
+    }
+  }
+
+  /* Navbar Container */
+  .navbar-container {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+
+  .nav-link span {
+    flex-shrink: 0;
+  }
+  .hero {
+    background: white;
+    border-bottom: 1px solid var(--border-light);
+    padding: clamp(1.5rem, 5vw, 2.5rem) clamp(0.75rem, 5vw, 2rem);
+    width: 100%;
+  }
+
+  .hero-inner {
+    max-width: 56.25rem;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 clamp(0.5rem, 2vw, 1rem);
+  }
+
+  .hero h2 {
+    font-size: clamp(1.5rem, 5vw, 1.75rem);
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: clamp(0.75rem, 2vw, 1rem);
+    line-height: 1.4;
+  }
+
+  .hero p {
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    color: var(--text-muted);
+    max-width: 42.5rem;
+    line-height: 1.8;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: clamp(1rem, 5vw, 2rem);
+    margin-top: clamp(1.5rem, 4vw, 1.75rem);
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: max-content;
+  }
+
+  .stat-number {
+    font-size: clamp(1.5rem, 5vw, 1.625rem);
+    font-weight: 700;
+    color: var(--navy-light);
+  }
+
+  .stat-label {
+    font-size: clamp(0.8rem, 2vw, 0.875rem);
+    color: var(--text-light);
+  }
+
+  /* ===== MAIN CONTENT (MOBILE-FIRST) ===== */
+  .main-content {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: clamp(1.5rem, 5vw, 2.5rem) clamp(0.75rem, 5vw, 1.5rem) clamp(3rem, 8vw, 5rem);
+    width: 100%;
+  }
+
+  /* ===== SECTION HEADER (MOBILE-FIRST) ===== */
+  .section-head {
+    margin-bottom: clamp(1rem, 3vw, 1.25rem);
+  }
+
+  .section-head h2 {
+    font-size: clamp(1.1rem, 4vw, 1.25rem);
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .section-icon {
+    width: clamp(1.75rem, 4vw, 2rem);
+    height: clamp(1.75rem, 4vw, 2rem);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(0.9rem, 3vw, 1rem);
+    flex-shrink: 0;
+  }
+
+  /* ===== FILTER TABS (MOBILE-FIRST) ===== */
+  .filter-bar {
+    display: flex;
+    gap: clamp(0.5rem, 2vw, 0.75rem);
+    flex-wrap: wrap;
+    margin-bottom: clamp(1.5rem, 3vw, 1.75rem);
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-light);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .filter-btn {
+    padding: clamp(0.4rem, 1vw, 0.5rem) clamp(0.75rem, 2vw, 1.125rem);
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    background: white;
+    color: var(--text-muted);
+    font-size: clamp(0.8rem, 2vw, 0.875rem);
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--navy-light);
+    color: var(--navy);
+  }
+
+  .filter-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: white;
+  }
+
+  /* ===== DATABASE GRID (MOBILE-FIRST) ===== */
+  .db-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1rem, 3vw, 1.25rem);
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+    width: 100%;
+  }
+
+  @media (min-width: 577px) {
+    .db-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(1rem, 3vw, 1.25rem);
+    }
+  }
+
+  @media (min-width: 993px) {
+    .db-grid {
+      grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr));
+      gap: clamp(1rem, 2vw, 1.25rem);
+    }
+  }
+
+  /* ===== DATABASE CARD (MOBILE-FIRST) ===== */
+  .db-card {
+    background: white;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    padding: clamp(1rem, 3vw, 1.5rem);
+    transition: all 0.25s;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.75rem, 2vw, 1rem);
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .db-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .db-card.journal::before { background: var(--navy-light); }
+  .db-card.ebm::before { background: var(--teal); }
+  .db-card.clinical::before { background: var(--gold); }
+  .db-card.research::before { background: var(--coral); }
+
+  .db-card:hover {
+    box-shadow: var(--shadow-hover);
+    border-color: var(--sky);
+    transform: translateY(-2px);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .db-logo {
+    width: clamp(2.5rem, 8vw, 3rem);
+    height: clamp(2.5rem, 8vw, 3rem);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
+    flex-shrink: 0;
+  }
+
+  .db-logo.journal { background: #EBF5FB; }
+  .db-logo.ebm { background: var(--teal-light); }
+  .db-logo.clinical { background: var(--gold-light); }
+  .db-logo.research { background: var(--coral-light); }
+
+  .db-badge {
+    font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+    font-weight: 600;
+    padding: clamp(0.2rem, 0.5vw, 0.25rem) clamp(0.5rem, 1.5vw, 0.625rem);
+    border-radius: 999px;
+    white-space: nowrap;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+  }
+
+  .db-badge.journal { background: #EBF5FB; color: var(--navy-mid); }
+  .db-badge.ebm { background: var(--teal-light); color: var(--teal); }
+  .db-badge.clinical { background: var(--gold-light); color: #8B6914; }
+  .db-badge.research { background: var(--coral-light); color: var(--coral); }
+
+  .db-name {
+    font-size: clamp(1rem, 3vw, 1.0625rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.3;
+    word-break: break-word;
+  }
+
+  .db-desc {
+    font-size: clamp(0.85rem, 2vw, 0.875rem);
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .db-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    border-top: 1px solid var(--border-light);
+    padding-top: 0.875rem;
+    margin-top: auto;
+  }
+
+  .meta-row {
+    display: flex;
+    gap: 0.5rem;
+    font-size: clamp(0.8rem, 1.5vw, 0.8125rem);
+    flex-wrap: wrap;
+  }
+
+  .meta-label {
+    color: var(--text-light);
+    flex-shrink: 0;
+    min-width: auto;
+  }
+
+  .meta-value {
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .access-btn {
+    margin-top: 0.25rem;
+    padding: clamp(0.6rem, 2vw, 0.75rem) clamp(0.75rem, 2vw, 1rem);
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: clamp(0.8rem, 2vw, 0.875rem);
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    text-decoration: none;
+    width: 100%;
+    min-height: 40px;
+  }
+
+  .access-btn:hover { background: var(--navy-mid); }
+
+  /* ===== INFO PANELS (MOBILE-FIRST) ===== */
+  .info-panel {
+    background: white;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-light);
+    padding: clamp(1rem, 4vw, 2rem);
+    margin-bottom: clamp(1rem, 3vw, 1.5rem);
+    width: 100%;
+  }
+
+  .info-panel h3 {
+    font-size: clamp(1rem, 3vw, 1.0625rem);
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: clamp(1rem, 2vw, 1rem);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .access-methods {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(1rem, 2vw, 1rem);
+    width: 100%;
+  }
+
+  @media (min-width: 577px) {
+    .access-methods {
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(1rem, 2vw, 1rem);
+    }
+  }
+
+  .access-card {
+    border-radius: var(--radius);
+    padding: clamp(1rem, 3vw, 1.25rem);
+    border: 1px solid var(--border-light);
+    word-break: break-word;
+  }
+
+  .access-card.onsite { background: #EBF5FB; border-color: #B3D4EE; }
+  .access-card.offsite { background: var(--teal-light); border-color: #9FE1CB; }
+
+  .access-card h4 {
+    font-size: clamp(0.95rem, 2vw, 0.9375rem);
+    font-weight: 700;
+    margin-bottom: clamp(0.5rem, 1vw, 0.5rem);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .access-card.onsite h4 { color: var(--navy); }
+  .access-card.offsite h4 { color: var(--teal); }
+
+  .access-card p {
+    font-size: clamp(0.85rem, 2vw, 0.875rem);
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  .access-card svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  /* ===== COPYRIGHT BOX ===== */
+  .copyright-box {
+    background: var(--gold-light);
+    border: 1px solid #F9E4A0;
+    border-radius: var(--radius);
+    padding: clamp(1rem, 2vw, 1rem);
+    display: flex;
+    gap: clamp(0.75rem, 2vw, 1rem);
+    align-items: flex-start;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .copyright-box .icon { 
+    font-size: clamp(1rem, 2vw, 1.125rem);
+    flex-shrink: 0; 
+    margin-top: 0.125rem;
+  }
+
+  .copyright-box p {
+    font-size: clamp(0.8rem, 2vw, 0.875rem);
+    color: #7A5E00;
+    line-height: 1.65;
+    flex: 1;
+    min-width: 15rem;
+  }
+
+  .copyright-box strong {
+    font-weight: 600;
+  }
+
+  /* ===== CONTACT SECTION ===== */
+  .btn-outline {
+    padding: clamp(0.6rem, 1.5vw, 0.625rem) clamp(1rem, 2vw, 1.375rem);
+    border: 1.5px solid rgba(255,255,255,0.5);
+    border-radius: 8px;
+    color: white;
+    font-size: clamp(0.8rem, 2vw, 0.875rem);
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    background: transparent;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    white-space: nowrap;
+    min-height: 40px;
+  }
+
+  .btn-outline:hover { background: rgba(255,255,255,0.15); border-color: white; }
+
+  .btn-solid {
+    padding: clamp(0.6rem, 1.5vw, 0.625rem) clamp(1rem, 2vw, 1.375rem);
+    border: none;
+    border-radius: 8px;
+    color: var(--navy);
+    font-size: clamp(0.8rem, 2vw, 0.875rem);
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    background: white;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    white-space: nowrap;
+    min-height: 40px;
+  }
+
+  .btn-solid:hover { background: var(--sky-light); }
+
+  /* ===== SECTION SPACING ===== */
+  .section { margin-bottom: clamp(2rem, 5vw, 3rem); }
+
+  /* ===== FOOTER STYLES ===== */
+  footer {
+    background: #1E5A9F;
+    color: rgba(255,255,255,0.85);
+    padding: clamp(1.5rem, 5vw, 2.5rem) clamp(0.75rem, 5vw, 2rem) clamp(1rem, 3vw, 1.5rem);
+    width: 100%;
+  }
+
+  .footer-inner { 
+    max-width: 75rem;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 clamp(0.5rem, 2vw, 1rem);
+  }
+
+  .footer-grid {
+    display: grid; 
+    grid-template-columns: 1fr;
+    gap: clamp(1.5rem, 4vw, 2rem);
+    margin-bottom: clamp(1.5rem, 3vw, 2rem);
+    width: 100%;
+  }
+
+  @media (min-width: 577px) {
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(1.5rem, 3vw, 2rem);
+    }
+  }
+
+  @media (min-width: 993px) {
+    .footer-grid {
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: clamp(1.5rem, 2vw, 2rem);
+    }
+  }
+
+  .footer-brand h3 { 
+    color: white; 
+    font-size: clamp(1rem, 3vw, 1.125rem);
+    font-weight: 700; 
+    margin-bottom: clamp(0.5rem, 1vw, 0.5625rem);
+  }
+
+  .footer-brand p { 
+    font-size: clamp(0.8rem, 2vw, 0.875rem);
+    opacity: 0.78; 
+    line-height: var(--lh-relaxed); 
+    margin-bottom: clamp(0.75rem, 1vw, 0.75rem);
+  }
+
+  .footer-col h4 { 
+    color: white; 
+    font-size: clamp(0.95rem, 2vw, 1rem);
+    font-weight: 700; 
+    margin-bottom: clamp(0.625rem, 1vw, 0.625rem);
+  }
+
+  .footer-col ul { 
+    list-style: none; 
+  }
+
+  .footer-col ul li { 
+    margin-bottom: clamp(0.4rem, 1vw, 0.4375rem);
+  }
+
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.72);
+    font-size: clamp(0.8rem, 2vw, 0.875rem);
+    text-decoration: none;
+    cursor: pointer;
+    line-height: var(--lh-snug);
+    display: flex;
+    align-items: center;
+    padding: clamp(0.1rem, 0.5vw, 0.125rem) 0;
+    min-height: 2rem;
+    transition: color 0.3s ease;
+    word-break: break-word;
+  }
+
+  .footer-col ul li a:hover { 
+    color: #f9a8d4; 
+  }
+
+  /* ===== FOOTER BOTTOM (CENTERED) ===== */
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: clamp(1rem, 2vw, 1.5rem);
+    padding-bottom: clamp(0.5rem, 1vw, 0.75rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: clamp(0.75rem, 1vw, 0.75rem);
+    font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+    color: rgba(255,255,255,0.6);
+    width: 100%;
+  }
+
+  .footer-bottom-content {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .footer-bottom-content span {
+    color: rgba(255,255,255,0.6);
+    font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+    line-height: var(--lh-snug);
+    word-break: break-word;
+  }
+
+  .footer-bottom-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.5rem, 2vw, 0.75rem);
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .footer-bottom-links a {
+    color: rgba(255,255,255,0.65);
+    font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .footer-bottom-links a:hover {
+    color: #f9a8d4;
+    text-decoration: underline;
+  }
+
+  .footer-bottom-links .divider {
+    color: rgba(255,255,255,0.4);
+    font-weight: 300;
+  }
+
+  /* ===== SOCIAL LINKS ===== */
+  .social-links { 
+    display: flex; 
+    gap: clamp(0.5rem, 1vw, 0.5rem);
+    margin-top: clamp(0.75rem, 1vw, 0.75rem);
+    flex-wrap: wrap;
+  }
+
+  .social-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    width: clamp(2rem, 6vw, 2.25rem);
+    height: clamp(2rem, 6vw, 2.25rem);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: clamp(1rem, 3vw, 1rem);
+    text-decoration: none;
+    transition: background 0.3s ease;
+    flex-shrink: 0;
+    min-height: 32px;
+  }
+
+  .social-btn:hover { 
+    background: rgba(255,255,255,0.2); 
+  }
+
+  /* ===== OPEN BADGE ===== */
+  .open-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(0.3rem, 1vw, 0.3125rem);
+    background: rgba(22,163,74,0.15);
+    border: 1px solid rgba(22,163,74,0.3);
+    color: #4ADE80;
+    padding: clamp(0.25rem, 0.5vw, 0.25rem) clamp(0.625rem, 1vw, 0.625rem);
+    border-radius: 20px;
+    font-size: clamp(0.65rem, 1.5vw, 0.8125rem);
+    margin-top: clamp(0.5rem, 1vw, 0.5625rem);
+    white-space: nowrap;
+  }
+
+  .open-dot { 
+    width: 0.4375rem;
+    height: 0.4375rem;
+    background: #4ADE80; 
+    border-radius: 50%; 
+    flex-shrink: 0; 
+  }
+
+  /* ===== USER TAGS ===== */
+  .user-tags {
+    display: flex;
+    gap: clamp(0.4rem, 1vw, 0.4rem);
+    flex-wrap: wrap;
+    margin-top: clamp(0.5rem, 1vw, 0.5rem);
+  }
+
+  .user-tag {
+    font-size: clamp(0.7rem, 1.5vw, 0.75rem);
+    padding: clamp(0.1rem, 0.5vw, 0.125rem) clamp(0.625rem, 1vw, 0.625rem);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  /* ===== RESPONSIVE BREAKPOINTS ===== */
+  /* Small Devices (≤576px) - Mobile First */
+  @media (max-width: 576px) {
+    .header-main {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .section {
+      margin-bottom: clamp(1.5rem, 4vw, 2rem);
+    }
+
+    .db-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .btn-outline,
+    .btn-solid {
+      flex: 1;
+      min-width: 10rem;
+    }
+
+    .footer-bottom-links {
+      flex-direction: column;
+      gap: clamp(0.4rem, 1vw, 0.5rem);
+    }
+
+    .footer-bottom-links .divider {
+      display: none;
+    }
+
+    .access-methods {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Medium Devices (577px–992px) - Tablet */
+  @media (min-width: 577px) and (max-width: 992px) {
+    .main-content {
+      padding: clamp(1.5rem, 4vw, 2rem) clamp(1rem, 4vw, 1.5rem) clamp(2.5rem, 6vw, 4rem);
+    }
+
+    .db-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filter-bar {
+      justify-content: flex-start;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* Large Devices (≥993px) - Desktop */
+  @media (min-width: 993px) {
+    .main-content {
+      padding: 2.5rem 1.5rem 5rem;
+    }
+
+    .db-grid {
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+
+
+    .btn-outline,
+    .btn-solid {
+      flex: none;
+    }
+
+    .footer-grid {
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+    }
+
+    .footer-bottom-links {
+      flex-direction: row;
+    }
+
+    .footer-bottom-links .divider {
+      display: inline;
+    }
+  }
+
+  /* Ultra-wide Devices (≥1400px) */
+  @media (min-width: 1400px) {
+    :root {
+      --fs-base: 1.125rem;
+    }
+
+    .main-content {
+      padding: 3rem 2rem 6rem;
+      max-width: 75rem;
+    }
+  }
+
+  /* Accessibility - Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Accessibility - High Contrast */
+  @media (prefers-contrast: more) {
+    body {
+      font-weight: 500;
+    }
+
+    .db-card,
+    .info-panel {
+      border-width: 2px;
+    }
+  }
+
+  /* Print Styles */
+  @media print {
+    .site-header,
+    footer,
+    .filter-bar {
+      display: none;
+    }
+
+    .main-content {
+      padding: 0;
+      max-width: 100%;
+    }
+
+    .db-card {
+      page-break-inside: avoid;
+      border: 1px solid #000;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<header class="site-header" role="banner">
+  <div class="navbar-container">
+    <a href="https://www.medicaleducationcentersps.com/index.html#" class="navbar-brand" title="ไปยังหน้าแรก">
+      <div class="navbar-logo">📚</div>
+      <div class="navbar-text">
+        <div class="navbar-title">ห้องสมุดทางการแพทย์</div>
+        <div class="navbar-subtitle">Medical Library</div>
+      </div>
+    </a>
+
+    <button class="navbar-toggle" id="navbarToggle" aria-label="สลับเมนู" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="4" y1="6" x2="20" y2="6"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="18" x2="20" y2="18"></line>
+      </svg>
+    </button>
+
+    <nav class="navbar-menu" id="navbarMenu" role="navigation">
+      <a href="https://www.medicaleducationcentersps.com/index.html#" class="nav-link">
+        <span>🏠</span> หน้าแรก
+      </a>
+      <a href="#databases" class="nav-link">
+        <span>📊</span> ฐานข้อมูล
+      </a>
+      <a href="#access" class="nav-link">
+        <span>🔑</span> วิธีเข้าใช้
+      </a>
+      <a href="#guides" class="nav-link">
+        <span>📖</span> คู่มือ
+      </a>
+      <a href="#faq" class="nav-link">
+        <span>❓</span> FAQ
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-inner">
+    <h2>ศูนย์รวมฐานข้อมูลวิชาการทางการแพทย์ระดับสากล</h2>
+    <p>เข้าถึงฐานข้อมูลวารสารและงานวิจัยชั้นนำจากทั่วโลก เพื่อสนับสนุนการเรียนการสอน การดูแลผู้ป่วยเชิงประจักษ์ (Evidence-Based Practice) และการวิจัยทางคลินิก</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-number">8+</span>
+        <span class="stat-label">ฐานข้อมูลให้บริการ</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">24/7</span>
+        <span class="stat-label">เปิดให้บริการ</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">EBM</span>
+        <span class="stat-label">Evidence-Based</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main -->
+<main class="main-content" role="main">
+
+  <!-- Database Section -->
+  <section class="section">
+    <div class="section-head">
+      <h2>
+        <span class="section-icon" style="background:#EBF5FB; color:var(--navy-mid);">📚</span>
+        รายชื่อฐานข้อมูลที่ให้บริการ
+      </h2>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-bar" role="tablist" aria-label="กรองฐานข้อมูล">
+      <button class="filter-btn active" onclick="filterDB('all', this)" role="tab" aria-selected="true">ทั้งหมด</button>
+      <button class="filter-btn" onclick="filterDB('journal', this)" role="tab" aria-selected="false">วารสารทางการแพทย์</button>
+      <button class="filter-btn" onclick="filterDB('ebm', this)" role="tab" aria-selected="false">Evidence-Based Medicine</button>
+      <button class="filter-btn" onclick="filterDB('clinical', this)" role="tab" aria-selected="false">Clinical Tools</button>
+      <button class="filter-btn" onclick="filterDB('research', this)" role="tab" aria-selected="false">Research Databases</button>
+    </div>
+
+    <!-- Cards -->
+    <div class="db-grid" id="dbGrid">
+
+      <div class="db-card journal" data-cat="journal">
+        <div class="card-header">
+          <div class="db-logo journal">📰</div>
+          <span class="db-badge journal">วารสาร</span>
+        </div>
+        <div>
+          <div class="db-name">PubMed / MEDLINE</div>
+          <div class="db-desc">ฐานข้อมูลบทความวิชาการและวารสารทางการแพทย์ชั้นนำจาก National Library of Medicine (NLM) ครอบคลุมมากกว่า 35 ล้านบทความ</div>
+        </div>
+        <div class="user-tags">
+          <span class="user-tag">นักศึกษาแพทย์</span>
+          <span class="user-tag">แพทย์ประจำบ้าน</span>
+          <span class="user-tag">อาจารย์แพทย์</span>
+        </div>
+        <div class="db-meta">
+          <div class="meta-row"><span class="meta-label">ประเภท:</span><span class="meta-value">Abstract + Full text</span></div>
+          <div class="meta-row"><span class="meta-label">ภาษา:</span><span class="meta-value">อังกฤษ</span></div>
+          <div class="meta-row"><span class="meta-label">การเข้าถึง:</span><span class="meta-value">ฟรี (บางส่วน)</span></div>
+        </div>
+        <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" class="access-btn" aria-label="เข้าใช้งาน PubMed / MEDLINE">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          เข้าใช้งานฐานข้อมูล
+        </a>
+      </div>
+
+      <div class="db-card journal" data-cat="journal">
+        <div class="card-header">
+          <div class="db-logo journal">🔬</div>
+          <span class="db-badge journal">วารสาร</span>
+        </div>
+        <div>
+          <div class="db-name">Scopus</div>
+          <div class="db-desc">ฐานข้อมูลบทคัดย่อและการอ้างอิงงานวิชาการที่ครอบคลุมที่สุดในโลก ครอบคลุมสาขาวิทยาศาสตร์ การแพทย์ และสังคมศาสตร์</div>
+        </div>
+        <div class="user-tags">
+          <span class="user-tag">อาจารย์แพทย์</span>
+          <span class="user-tag">นักวิจัย</span>
+        </div>
+        <div class="db-meta">
+          <div class="meta-row"><span class="meta-label">ประเภท:</span><span class="meta-value">Abstract + Citation</span></div>
+          <div class="meta-row"><span class="meta-label">ภาษา:</span><span class="meta-value">หลายภาษา</span></div>
+          <div class="meta-row"><span class="meta-label">การเข้าถึง:</span><span class="meta-value">สิทธิ์สถาบัน</span></div>
+        </div>
+        <a href="#" class="access-btn" aria-label="เข้าใช้งาน Scopus">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          เข้าใช้งานฐานข้อมูล
+        </a>
+      </div>
+
+      <div class="db-card ebm" data-cat="ebm">
+        <div class="card-header">
+          <div class="db-logo ebm">⚕️</div>
+          <span class="db-badge ebm">EBM</span>
+        </div>
+        <div>
+          <div class="db-name">Cochrane Library</div>
+          <div class="db-desc">ฐานข้อมูล Systematic Review และ Meta-analysis คุณภาพสูง เป็นแหล่งอ้างอิงสำคัญสำหรับ Evidence-Based Medicine</div>
+        </div>
+        <div class="user-tags">
+          <span class="user-tag">แพทย์ประจำบ้าน</span>
+          <span class="user-tag">อาจารย์แพทย์</span>
+        </div>
+        <div class="db-meta">
+          <div class="meta-row"><span class="meta-label">ประเภท:</span><span class="meta-value">Systematic Review</span></div>
+          <div class="meta-row"><span class="meta-label">ภาษา:</span><span class="meta-value">อังกฤษ</span></div>
+          <div class="meta-row"><span class="meta-label">การเข้าถึง:</span><span class="meta-value">สิทธิ์สถาบัน</span></div>
+        </div>
+        <a href="https://www.cochranelibrary.com/" target="_blank" class="access-btn" style="background:var(--teal);" aria-label="เข้าใช้งาน Cochrane Library">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          เข้าใช้งานฐานข้อมูล
+        </a>
+      </div>
+
+      <div class="db-card ebm" data-cat="ebm">
+        <div class="card-header">
+          <div class="db-logo ebm">🩺</div>
+          <span class="db-badge ebm">EBM</span>
+        </div>
+        <div>
+          <div class="db-name">UpToDate</div>
+          <div class="db-desc">ระบบสนับสนุนการตัดสินใจทางคลินิกที่ได้รับความไว้วางใจจากแพทย์ทั่วโลก อัปเดตข้อมูลอย่างต่อเนื่องโดยผู้เชี่ยวชาญ</div>
+        </div>
+        <div class="user-tags">
+          <span class="user-tag">แพทย์ทุกระดับ</span>
+          <span class="user-tag">บุคลากรการแพทย์</span>
+        </div>
+        <div class="db-meta">
+          <div class="meta-row"><span class="meta-label">ประเภท:</span><span class="meta-value">Clinical Decision</span></div>
+          <div class="meta-row"><span class="meta-label">ภาษา:</span><span class="meta-value">อังกฤษ</span></div>
+          <div class="meta-row"><span class="meta-label">การเข้าถึง:</span><span class="meta-value">สิทธิ์สถาบัน</span></div>
+        </div>
+        <a href="#" class="access-btn" style="background:var(--teal);" aria-label="เข้าใช้งาน UpToDate">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          เข้าใช้งานฐานข้อมูล
+        </a>
+      </div>
+
+      <div class="db-card clinical" data-cat="clinical">
+        <div class="card-header">
+          <div class="db-logo clinical">💊</div>
+          <span class="db-badge clinical">Clinical Tool</span>
+        </div>
+        <div>
+          <div class="db-name">Clinical Key</div>
+          <div class="db-desc">แหล่งรวมตำราทางการแพทย์ วารสาร แนวทางการรักษา และสื่อวิดีโอทางคลินิกจาก Elsevier ฐานข้อมูลสำคัญสำหรับการศึกษาทางคลินิก</div>
+        </div>
+        <div class="user-tags">
+          <span class="user-tag">นักศึกษาแพทย์</span>
+          <span class="user-tag">แพทย์ประจำบ้าน</span>
+        </div>
+        <div class="db-meta">
+          <div class="meta-row"><span class="meta-label">ประเภท:</span><span class="meta-value">Full text + Video</span></div>
+          <div class="meta-row"><span class="meta-label">ภาษา:</span><span class="meta-value">อังกฤษ</span></div>
+          <div class="meta-row"><span class="meta-label">การเข้าถึง:</span><span class="meta-value">สิทธิ์สถาบัน</span></div>
+        </div>
+        <a href="#" class="access-btn" style="background:var(--gold);" aria-label="เข้าใช้งาน Clinical Key">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          เข้าใช้งานฐานข้อมูล
+        </a>
+      </div>
+
+      <div class="db-card clinical" data-cat="clinical">
+        <div class="card-header">
+          <div class="db-logo clinical">🧬</div>
+          <span class="db-badge clinical">Clinical Tool</span>
+        </div>
+        <div>
+          <div class="db-name">Micromedex</div>
+          <div class="db-desc">ฐานข้อมูลข้อมูลยาและสารพิษที่ครอบคลุม เหมาะสำหรับการตรวจสอบข้อมูลยา ปฏิกิริยายา และการรักษาพิษ</div>
+        </div>
+        <div class="user-tags">
+          <span class="user-tag">เภสัชกร</span>
+          <span class="user-tag">แพทย์ทุกระดับ</span>
+        </div>
+        <div class="db-meta">
+          <div class="meta-row"><span class="meta-label">ประเภท:</span><span class="meta-value">Drug Information</span></div>
+          <div class="meta-row"><span class="meta-label">ภาษา:</span><span class="meta-value">อังกฤษ</span></div>
+          <div class="meta-row"><span class="meta-label">การเข้าถึง:</span><span class="meta-value">สิทธิ์สถาบัน</span></div>
+        </div>
+        <a href="#" class="access-btn" style="background:var(--gold);" aria-label="เข้าใช้งาน Micromedex">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          เข้าใช้งานฐานข้อมูล
+        </a>
+      </div>
+
+      <div class="db-card research" data-cat="research">
+        <div class="card-header">
+          <div class="db-logo research">🔭</div>
+          <span class="db-badge research">Research</span>
+        </div>
+        <div>
+          <div class="db-name">Web of Science</div>
+          <div class="db-desc">ฐานข้อมูลการอ้างอิงและดัชนีวารสารวิชาการชั้นนำ ใช้สำหรับการวิเคราะห์บรรณานุกรมและค้นหางานวิจัยคุณภาพสูง</div>
+        </div>
+        <div class="user-tags">
+          <span class="user-tag">อาจารย์แพทย์</span>
+          <span class="user-tag">นักวิจัย</span>
+        </div>
+        <div class="db-meta">
+          <div class="meta-row"><span class="meta-label">ประเภท:</span><span class="meta-value">Citation Index</span></div>
+          <div class="meta-row"><span class="meta-label">ภาษา:</span><span class="meta-value">หลายภาษา</span></div>
+          <div class="meta-row"><span class="meta-label">การเข้าถึง:</span><span class="meta-value">สิทธิ์สถาบัน</span></div>
+        </div>
+        <a href="#" class="access-btn" style="background:var(--coral);" aria-label="เข้าใช้งาน Web of Science">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          เข้าใช้งานฐานข้อมูล
+        </a>
+      </div>
+
+      <div class="db-card research" data-cat="research">
+        <div class="card-header">
+          <div class="db-logo research">📊</div>
+          <span class="db-badge research">Research</span>
+        </div>
+        <div>
+          <div class="db-name">ProQuest Health & Medical</div>
+          <div class="db-desc">ฐานข้อมูลบทความวิชาการทางการแพทย์และสุขภาพ ครอบคลุมทั้งวารสาร วิทยานิพนธ์ และรายงานวิจัย</div>
+        </div>
+        <div class="user-tags">
+          <span class="user-tag">แพทย์ประจำบ้าน</span>
+          <span class="user-tag">นักวิจัย</span>
+        </div>
+        <div class="db-meta">
+          <div class="meta-row"><span class="meta-label">ประเภท:</span><span class="meta-value">Full text + Thesis</span></div>
+          <div class="meta-row"><span class="meta-label">ภาษา:</span><span class="meta-value">อังกฤษ</span></div>
+          <div class="meta-row"><span class="meta-label">การเข้าถึง:</span><span class="meta-value">สิทธิ์สถาบัน</span></div>
+        </div>
+        <a href="#" class="access-btn" style="background:var(--coral);" aria-label="เข้าใช้งาน ProQuest Health & Medical">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          เข้าใช้งานฐานข้อมูล
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Access Methods -->
+  <section class="section">
+    <div class="section-head">
+      <h2>
+        <span class="section-icon" style="background:var(--teal-light); color:var(--teal);">🔐</span>
+        วิธีการเข้าใช้งาน
+      </h2>
+    </div>
+
+    <div class="info-panel">
+      <div class="access-methods">
+        <div class="access-card onsite">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            ภายในโรงพยาบาล (On-site)
+          </h4>
+          <p>เชื่อมต่ออินเทอร์เน็ตผ่านเครือข่ายของโรงพยาบาลสรรพสิทธิประสงค์ จะสามารถเข้าใช้งานฐานข้อมูลได้ทันทีโดยระบบจะยืนยันตัวตนผ่าน IP Address อัตโนมัติ ไม่ต้องล็อกอิน</p>
+        </div>
+        <div class="access-card offsite">
+          <h4>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            ภายนอกโรงพยาบาล (Off-site)
+          </h4>
+          <p>ต้องเชื่อมต่อผ่าน VPN ของโรงพยาบาล หรือ Proxy ที่ห้องสมุดกำหนด กรุณาติดต่อบรรณารักษ์เพื่อขอข้อมูลการตั้งค่า VPN สำหรับการเข้าใช้งานจากที่บ้านหรือนอกสถานที่</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Copyright Notice -->
+  <section class="section">
+    <div class="section-head">
+      <h2>
+        <span class="section-icon" style="background:var(--gold-light); color:var(--gold);">⚠️</span>
+        เงื่อนไขและลิขสิทธิ์การใช้งาน
+      </h2>
+    </div>
+
+    <div class="info-panel">
+      <div class="copyright-box">
+        <span class="icon">📋</span>
+        <div>
+          <p>ฐานข้อมูลทุกฐานมีข้อตกลงลิขสิทธิ์ที่ต้องปฏิบัติตามอย่างเคร่งครัด <strong>ห้ามดาวน์โหลดบทความจำนวนมากโดยใช้โปรแกรมอัตโนมัติ (Systematic Downloading)</strong> การใช้งานเพื่อ <strong>การศึกษา การวิจัย และการรักษาพยาบาลเท่านั้น</strong> หากฝ่าฝืนอาจทำให้ห้องสมุดเสียสิทธิ์การเข้าถึงฐานข้อมูลทั้งสถาบัน</p>
+        </div>
+      </div>
+
+      <div style="margin-top: clamp(1rem, 2vw, 1.25rem); display:flex; flex-direction:column; gap: clamp(0.75rem, 1.5vw, 0.75rem);">
+        <div style="display:flex; align-items:flex-start; gap: clamp(0.75rem, 2vw, 1rem); font-size: clamp(0.8rem, 2vw, 0.875rem); color:var(--text-muted); flex-wrap: wrap;">
+          <span style="color:var(--green); font-size: clamp(1rem, 2vw, 1rem); flex-shrink:0;">✓</span>
+          <span>อนุญาตให้ดาวน์โหลดบทความทีละบทความเพื่อใช้งานส่วนตัว</span>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap: clamp(0.75rem, 2vw, 1rem); font-size: clamp(0.8rem, 2vw, 0.875rem); color:var(--text-muted); flex-wrap: wrap;">
+          <span style="color:var(--green); font-size: clamp(1rem, 2vw, 1rem); flex-shrink:0;">✓</span>
+          <span>อนุญาตให้ใช้ข้อมูลเพื่อการเรียนการสอน การวิจัย และการดูแลผู้ป่วย</span>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap: clamp(0.75rem, 2vw, 1rem); font-size: clamp(0.8rem, 2vw, 0.875rem); color:var(--text-muted); flex-wrap: wrap;">
+          <span style="color:var(--coral); font-size: clamp(1rem, 2vw, 1rem); flex-shrink:0;">✗</span>
+          <span>ไม่อนุญาตให้แจกจ่าย หรือเผยแพร่บทความต่อสาธารณะโดยไม่ได้รับอนุญาต</span>
+        </div>
+        <div style="display:flex; align-items:flex-start; gap: clamp(0.75rem, 2vw, 1rem); font-size: clamp(0.8rem, 2vw, 0.875rem); color:var(--text-muted); flex-wrap: wrap;">
+          <span style="color:var(--coral); font-size: clamp(1rem, 2vw, 1rem); flex-shrink:0;">✗</span>
+          <span>ไม่อนุญาตให้ใช้โปรแกรมดาวน์โหลดอัตโนมัติหรือ Web Scraping</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>📚 ห้องสมุดทางการแพทย์</h3>
+        <p>ศูนย์กลางทรัพยากรสารสนเทศทางการแพทย์ สนับสนุนการเรียนการสอน วิจัย และการดูแลผู้ป่วย</p>
+        <div class="open-badge"><div class="open-dot"></div>เปิดให้บริการ วันนี้</div>
+        <div class="social-links">
+          <a class="social-btn" href="#" aria-label="ตามเราบน Facebook">📘</a>
+          <a class="social-btn" href="#" aria-label="ติดต่อเราผ่าน Line">💬</a>
+          <a class="social-btn" href="mailto:medlib@med.th" aria-label="ส่งอีเมลหาเรา">📧</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>ทรัพยากร</h4>
+        <ul>
+          <li><a href="#">หนังสือและสิ่งพิมพ์</a></li>
+          <li><a href="#">ฐานข้อมูลออนไลน์</a></li>
+          <li><a href="#">E-Books</a></li>
+          <li><a href="#">E-Journals</a></li>
+          <li><a href="#">หนังสือเข้าใหม่</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>บริการ</h4>
+        <ul>
+          <li><a href="#">ยืม–คืนหนังสือ</a></li>
+          <li><a href="#">บริการสืบค้น</a></li>
+          <li><a href="#">Document Delivery</a></li>
+          <li><a href="#">อบรมการใช้งาน</a></li>
+          <li><a href="#">OPAC</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ติดต่อเรา</h4>
+        <ul>
+          <li><a href="tel:044220322">📞 0-4422-0322</a></li>
+          <li><a href="mailto:medlib@med.th">✉️ medlib@med.th</a></li>
+          <li><a href="#">📍 ชั้น 2 อาคารแพทยศาสตร์</a></li>
+          <li><a href="#">จ–ศ 08:00–20:00 น.</a></li>
+          <li><a href="#">ส–อา 09:00–17:00 น.</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Footer Bottom -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <span>© 2026 ห้องสมุดทางการแพทย์ คณะแพทยศาสตร์ | Medical Library, Faculty of Medicine</span>
+      </div>
+      <div class="footer-bottom-links">
+        <a href="#privacy-policy">นโยบายความเป็นส่วนตัว</a>
+        <span class="divider">|</span>
+        <a href="#pdpa">PDPA</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Mobile Menu Toggle
+document.addEventListener('DOMContentLoaded', function() {
+  const navbarToggle = document.getElementById('navbarToggle');
+  const navbarMenu = document.getElementById('navbarMenu');
+
+  if (navbarToggle && navbarMenu) {
+    navbarToggle.addEventListener('click', function() {
+      navbarMenu.classList.toggle('active');
+      const isExpanded = navbarMenu.classList.contains('active');
+      navbarToggle.setAttribute('aria-expanded', isExpanded);
+    });
+
+    // Close menu when link is clicked
+    const navLinks = navbarMenu.querySelectorAll('a');
+    navLinks.forEach(link => {
+      link.addEventListener('click', function() {
+        navbarMenu.classList.remove('active');
+        navbarToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+});
+
+function filterDB(cat, btn) {
+  // Update tab states
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-selected', 'false');
+  });
+  btn.classList.add('active');
+  btn.setAttribute('aria-selected', 'true');
+
+  // Filter cards
+  document.querySelectorAll('.db-card').forEach(card => {
+    if (cat === 'all' || card.dataset.cat === cat) {
+      card.style.display = 'flex';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+</script>
+
+</body>
+</html>
