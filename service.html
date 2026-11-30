@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>แนะนำหนังสือใหม่ | ห้องสมุดศูนย์แพทยศาสตร์ศึกษาชั้นคลินิก</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #00467F;
+      --primary-dark: #00305A;
+      --primary-light: #1565C0;
+      --accent: #D4A017;
+      --accent-light: #F5C842;
+      --success: #2E7D32;
+      --success-light: #E8F5E9;
+      --bg: #F4F6F9;
+      --bg-white: #FFFFFF;
+      --text: #1A2340;
+      --text-muted: #6B7A99;
+      --border: #DDE3EF;
+      --shadow: 0 2px 12px rgba(0,70,127,0.08);
+      --shadow-lg: 0 8px 32px rgba(0,70,127,0.14);
+      --radius: 12px;
+      --font-th: 'IBM Plex Sans Thai', 'Sarabun', sans-serif;
+      --font-display: 'Playfair Display', serif;
+      --fs-micro:  0.75rem;
+      --fs-xs:     0.8125rem;
+      --fs-sm:     0.875rem;
+      --fs-base:   1rem;
+      --fs-lg:     1.125rem;
+      --fs-xl:     1.25rem;
+      --sp-md:     1rem;
+      --sp-lg:     1.5rem;
+      --sp-xl:     2rem;
+      --sp-2xl:    2.5rem;
+      --lh-snug:    1.5;
+      --lh-relaxed: 1.75;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-th);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ===== MOBILE-FIRST TYPOGRAPHY ===== */
+    @media (max-width: 576px) {
+      html { font-size: 15px; }
+    }
+
+    @media (min-width: 577px) and (max-width: 992px) {
+      html { font-size: 15.5px; }
+    }
+
+    /* ===== TOP BAR ===== */
+    .topbar {
+      background: var(--primary-dark);
+      color: rgba(255,255,255,0.75);
+      font-size: 0.85rem;
+      padding: 0.4rem 0;
+    }
+
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .topbar a { 
+      color: rgba(255,255,255,0.75); 
+      text-decoration: none; 
+    }
+
+    .topbar a:hover { color: var(--accent-light); }
+
+    @media (max-width: 576px) {
+      .topbar-inner {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.5rem;
+      }
+      .topbar-inner > div {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        width: 100%;
+      }
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 46px;
+      height: 46px;
+      background: linear-gradient(135deg, var(--accent) 0%, #c8960f 100%);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+
+    .logo-text h1 {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
+    }
+
+    .logo-text span {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      font-weight: 400;
+    }
+
+    /* Header Search */
+    .header-search {
+      flex: 1;
+      min-width: 200px;
+      max-width: 460px;
+      position: relative;
+    }
+
+    .header-search input {
+      width: 100%;
+      padding: 0.6rem 2.75rem 0.6rem 1rem;
+      border-radius: 8px;
+      border: 2px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: white;
+      font-family: var(--font-th);
+      font-size: 0.9rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .header-search input::placeholder { 
+      color: rgba(255,255,255,0.55); 
+    }
+
+    .header-search input:focus {
+      border-color: var(--accent);
+      background: rgba(255,255,255,0.15);
+    }
+
+    .header-search .search-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.7);
+      cursor: pointer;
+      font-size: 1rem;
+      min-width: 44px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Navigation & Hamburger */
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      flex-shrink: 0;
+    }
+
+    nav a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      padding: 0.5rem 0.875rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: 0.2s;
+      white-space: nowrap;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    nav a:hover, nav a.active {
+      background: rgba(255,255,255,0.12);
+      color: white;
+    }
+
+    nav a.active { color: var(--accent-light); }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      min-width: 44px;
+      min-height: 44px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 576px) {
+      .header-inner {
+        min-height: auto;
+      }
+
+      .header-search {
+        order: 3;
+        width: 100%;
+        max-width: 100%;
+        margin-top: 0.5rem;
+      }
+
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--primary);
+        flex-direction: column;
+        gap: 0;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        z-index: 1000;
+      }
+
+      nav.active {
+        display: flex;
+      }
+
+      nav a {
+        border-radius: 0;
+        padding: 1rem;
+        font-size: 1rem;
+      }
+
+      .nav-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .header-search input {
+        padding: 0.5rem 2.5rem 0.5rem 0.75rem;
+        font-size: 0.875rem;
+      }
+    }
+
+    /* ===== BREADCRUMB ===== */
+    .breadcrumb-bar {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 0.6rem 0;
+    }
+
+    .breadcrumb-bar .inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .breadcrumb-bar .inner a { 
+      color: var(--primary); 
+      text-decoration: none; 
+    }
+
+    .breadcrumb-bar .inner a:hover { text-decoration: underline; }
+
+    .breadcrumb-bar .inner span { margin: 0 0.375rem; }
+
+    /* ===== HERO CAROUSEL ===== */
+    .hero {
+      background: linear-gradient(135deg, #00305A 0%, #00467F 50%, #1565C0 100%);
+      padding: 2rem 0 2.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: rgba(212,160,23,0.1);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px;
+      left: 10%;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(212,160,23,0.15);
+      border: 1px solid rgba(212,160,23,0.4);
+      color: var(--accent-light);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.875rem;
+      border-radius: 20px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-label::before { content: '●'; font-size: 0.5rem; }
+
+    .hero h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: white;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,0.65);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Carousel */
+    .carousel-wrap {
+      position: relative;
+    }
+
+    .carousel {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding-bottom: 0.5rem;
+    }
+
+    .carousel::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .carousel::-webkit-scrollbar-track {
+      background: rgba(255,255,255,0.1);
+      border-radius: 3px;
+    }
+
+    .carousel::-webkit-scrollbar-thumb {
+      background: rgba(212,160,23,0.5);
+      border-radius: 3px;
+    }
+
+    .carousel-card {
+      flex: 0 0 calc(100% - 1.25rem);
+      min-width: 200px;
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 1.25rem;
+      display: flex;
+      gap: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+      animation: fadeInUp 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .carousel-card:nth-child(1) { animation-delay: 0.1s; }
+    .carousel-card:nth-child(2) { animation-delay: 0.2s; }
+    .carousel-card:nth-child(3) { animation-delay: 0.3s; }
+
+    .carousel-card:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(212,160,23,0.4);
+      transform: translateY(-3px);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .book-cover {
+      width: 80px;
+      height: 110px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #1565C0, #0D47A1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 4px 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .book-cover.c1 { background: linear-gradient(135deg, #C62828, #B71C1C); }
+    .book-cover.c2 { background: linear-gradient(135deg, #1B5E20, #2E7D32); }
+    .book-cover.c3 { background: linear-gradient(135deg, #4527A0, #512DA8); }
+
+    .book-info h3 {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: white;
+      line-height: 1.4;
+      margin-bottom: 0.375rem;
+    }
+
+    .book-info .author {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 0.5rem;
+    }
+
+    .book-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .badge-new {
+      background: rgba(212,160,23,0.2);
+      color: var(--accent-light);
+      border: 1px solid rgba(212,160,23,0.4);
+    }
+
+    .badge-rec {
+      background: rgba(46,125,50,0.25);
+      color: #81C784;
+      border: 1px solid rgba(46,125,50,0.4);
+    }
+
+    .carousel-card .specialty-tag {
+      margin-top: 0.5rem;
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.4);
+    }
+
+    @media (min-width: 577px) {
+      .carousel-card {
+        flex: 0 0 calc(50% - 0.625rem);
+      }
+    }
+
+    @media (min-width: 993px) {
+      .carousel-card {
+        flex: 0 0 calc(33.33% - 0.833rem);
+      }
+    }
+
+    /* ===== MAIN LAYOUT ===== */
+    .main-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 1.75rem;
+    }
+
+    @media (max-width: 992px) {
+      .main-content {
+        grid-template-columns: 1fr;
+        padding: 1.5rem 1rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .main-content {
+        padding: 1rem;
+        gap: 1.25rem;
+      }
+    }
+
+    /* ===== SIDEBAR ===== */
+    .sidebar { 
+      display: flex; 
+      flex-direction: column; 
+      gap: 1.25rem; 
+    }
+
+    @media (max-width: 992px) {
+      .sidebar {
+        order: 2;
+        width: 100%;
+      }
+
+      .sidebar-card {
+        display: none;
+      }
+
+      .sidebar-card.open {
+        display: block;
+      }
+
+      .sidebar-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        background: white;
+        border: 1px solid var(--border);
+        padding: 0.75rem 1rem;
+        border-radius: var(--radius);
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        color: var(--primary);
+        margin-bottom: 1rem;
+      }
+
+      .sidebar-toggle:hover {
+        background: var(--bg);
+      }
+    }
+
+    .sidebar-card {
+      background: white;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar-card-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: white;
+      padding: 0.875rem 1.125rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .sidebar-card-body { 
+      padding: 1rem; 
+    }
+
+    /* Filter group */
+    .filter-group { 
+      margin-bottom: 1.125rem; 
+    }
+
+    .filter-group:last-child { 
+      margin-bottom: 0; 
+    }
+
+    .filter-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 0.625rem;
+    }
+
+    .filter-check {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.4375rem 0;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: 0.15s;
+    }
+
+    .filter-check:hover { 
+      color: var(--primary); 
+    }
+
+    .filter-check input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .filter-check .label-text { 
+      font-size: 0.875rem; 
+      flex: 1; 
+    }
+
+    .filter-check .count {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 0.0625rem 0.5rem;
+      border-radius: 10px;
+    }
+
+    .filter-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 0.875rem 0;
+    }
+
+    /* Sort row */
+    .sort-select {
+      width: 100%;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: var(--font-th);
+      font-size: 0.875rem;
+      color: var(--text);
+      background: white;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .sort-select:focus { 
+      border-color: var(--primary); 
+    }
+
+    /* Stat card */
+    .stat-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-card:last-child { 
+      border-bottom: none; 
+      padding-bottom: 0; 
+    }
+
+    .stat-label { 
+      font-size: 0.8rem; 
+      color: var(--text-muted); 
+    }
+
+    .stat-value { 
+      font-size: 1.25rem; 
+      font-weight: 700; 
+      color: var(--primary); 
+    }
+
+    /* ===== BOOK GRID ===== */
+    .content-area { 
+      min-width: 0; 
+      order: 1;
+    }
+
+    .content-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .content-header h2 {
+      font-size: clamp(1.125rem, 4vw, 1.25rem);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .content-header .result-count {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-left: 0.5rem;
+    }
+
+    .view-toggle {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .view-btn {
+      padding: 0.375rem 0.625rem;
+      border: 1px solid var(--border);
+      background: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--text-muted);
+      transition: 0.2s;
+      min-height: 36px;
+      min-width: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .view-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    /* Tabs */
+    .tab-row {
+      display: flex;
+      gap: 0.375rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      padding: 0.4375rem 1rem;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: white;
+      font-family: var(--font-th);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: 0.2s;
+      white-space: nowrap;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+    }
+
+    .tab-btn:hover { 
+      border-color: var(--primary); 
+      color: var(--primary); 
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    /* Book cards grid */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 992px) {
+      .books-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 576px) {
+      .books-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .book-card {
+      background: white;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.25s;
+      cursor: pointer;
+      animation: fadeInUp 0.4s ease forwards;
+      opacity: 0;
+    }
+
+    .book-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary);
+    }
+
+    .book-card:nth-child(1) { animation-delay: 0.05s; }
+    .book-card:nth-child(2) { animation-delay: 0.1s; }
+    .book-card:nth-child(3) { animation-delay: 0.15s; }
+    .book-card:nth-child(4) { animation-delay: 0.2s; }
+    .book-card:nth-child(5) { animation-delay: 0.25s; }
+    .book-card:nth-child(6) { animation-delay: 0.3s; }
+
+    .book-card-cover {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      position: relative;
+    }
+
+    .g1 { background: linear-gradient(135deg, #0D47A1 0%, #1976D2 100%); }
+    .g2 { background: linear-gradient(135deg, #BF360C 0%, #E64A19 100%); }
+    .g3 { background: linear-gradient(135deg, #1B5E20 0%, #388E3C 100%); }
+    .g4 { background: linear-gradient(135deg, #4A148C 0%, #7B1FA2 100%); }
+    .g5 { background: linear-gradient(135deg, #006064 0%, #00838F 100%); }
+    .g6 { background: linear-gradient(135deg, #E65100 0%, #F57C00 100%); }
+
+    .book-card-cover .card-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 0.2rem 0.625rem;
+      border-radius: 20px;
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .cb-new { background: var(--accent); color: #1A2340; }
+    .cb-rec { background: var(--success); color: white; }
+
+    .book-card-body { 
+      padding: 1rem; 
+    }
+
+    .book-card-specialty {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.375rem;
+    }
+
+    .book-card-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.45;
+      margin-bottom: 0.25rem;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .book-card-author {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-bottom: 0.625rem;
+    }
+
+    .book-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.625rem;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .book-card-year {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .book-card-status {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.625rem;
+      border-radius: 20px;
+    }
+
+    .status-avail { background: var(--success-light); color: var(--success); }
+    .status-borrow { background: #FFF3E0; color: #E65100; }
+
+    /* ===== BOOK DETAIL MODAL ===== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      backdrop-filter: blur(4px);
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal {
+      background: white;
+      border-radius: 20px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      animation: modalIn 0.3s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.95) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      padding: 1.75rem;
+      display: flex;
+      gap: 1.25rem;
+      position: sticky;
+      top: 0;
+      flex-wrap: wrap;
+    }
+
+    .modal-book-cover {
+      width: 90px;
+      height: 125px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      flex-shrink: 0;
+      box-shadow: 4px 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .modal-book-meta { 
+      flex: 1; 
+      min-width: 200px;
+    }
+
+    .modal-badge {
+      display: inline-block;
+      padding: 0.2rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      background: var(--accent);
+      color: #1A2340;
+      margin-bottom: 0.625rem;
+      letter-spacing: 0.04em;
+    }
+
+    .modal-book-meta h2 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: white;
+      line-height: 1.4;
+      margin-bottom: 0.375rem;
+    }
+
+    .modal-book-meta .author {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.8rem;
+      margin-bottom: 0.375rem;
+    }
+
+    .modal-book-meta .specialty {
+      font-size: 0.75rem;
+      color: var(--accent-light);
+      font-weight: 600;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.125rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+      min-width: 44px;
+      min-height: 44px;
+    }
+
+    .modal-close:hover { 
+      background: rgba(255,255,255,0.2); 
+    }
+
+    .modal-body { 
+      padding: 1.75rem; 
+    }
+
+    .modal-section { 
+      margin-bottom: 1.5rem; 
+    }
+
+    .modal-section-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .modal-section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .metadata-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 576px) {
+      .metadata-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .meta-item { 
+      background: var(--bg); 
+      padding: 0.75rem 0.875rem; 
+      border-radius: 8px; 
+    }
+
+    .meta-item .meta-label { 
+      font-size: 0.7rem; 
+      color: var(--text-muted); 
+      margin-bottom: 0.25rem; 
+    }
+
+    .meta-item .meta-value { 
+      font-size: 0.875rem; 
+      font-weight: 600; 
+      color: var(--text); 
+    }
+
+    .abstract {
+      background: #F0F4F8;
+      border-left: 3px solid var(--primary);
+      padding: 0.875rem 1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.875rem;
+      line-height: 1.75;
+      color: var(--text);
+    }
+
+    .location-box {
+      background: var(--success-light);
+      border: 1px solid #A5D6A7;
+      border-radius: 10px;
+      padding: 0.875rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .location-box .loc-icon { 
+      font-size: 1.5rem; 
+    }
+
+    .location-box .loc-label { 
+      font-size: 0.75rem; 
+      color: var(--success); 
+    }
+
+    .location-box .loc-value { 
+      font-size: 0.938rem; 
+      font-weight: 700; 
+      color: var(--success); 
+    }
+
+    .avail-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.375rem 0.875rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .avail-badge::before { 
+      content: '●'; 
+      font-size: 0.5rem; 
+    }
+
+    .opac-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--primary);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-family: var(--font-th);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+      margin-top: 0.25rem;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .opac-btn:hover { 
+      background: var(--primary-dark); 
+      transform: translateY(-1px); 
+    }
+
+    /* Read E-Book button */
+    .read-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--success);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-family: var(--font-th);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 0.25rem;
+      min-height: 44px;
+    }
+
+    .read-btn:hover {
+      background: #1B5E20;
+      transform: translateY(-1px);
+    }
+
+    /* ===== E-BOOK READER (Full-screen viewer) ===== */
+    .reader-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #1A2340;
+      z-index: 2000;
+      flex-direction: column;
+    }
+
+    .reader-overlay.open { display: flex; }
+
+    .reader-topbar {
+      background: var(--primary-dark);
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.625rem 1rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    }
+
+    .reader-topbar .reader-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .reader-topbar .reader-title small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 400;
+      opacity: 0.65;
+    }
+
+    .reader-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      flex-shrink: 0;
+    }
+
+    .reader-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: white;
+      padding: 0.5rem 0.875rem;
+      border-radius: 8px;
+      font-family: var(--font-th);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: 0.2s;
+      min-height: 40px;
+      white-space: nowrap;
+    }
+
+    .reader-btn:hover { background: rgba(255,255,255,0.22); }
+
+    .reader-btn.close-btn {
+      background: rgba(198,40,40,0.85);
+      border-color: rgba(198,40,40,0.9);
+    }
+
+    .reader-btn.close-btn:hover { background: #C62828; }
+
+    .reader-btn .btn-label { display: inline; }
+
+    .reader-frame-wrap {
+      flex: 1;
+      position: relative;
+      background: #2A3355;
+      overflow: hidden;
+    }
+
+    .reader-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    .reader-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+    }
+
+    .reader-spinner {
+      width: 42px;
+      height: 42px;
+      border: 3px solid rgba(255,255,255,0.2);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: readerSpin 0.8s linear infinite;
+    }
+
+    @keyframes readerSpin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 576px) {
+      .reader-btn .btn-label { display: none; }
+      .reader-btn { padding: 0.5rem 0.75rem; }
+      .reader-topbar .reader-title small { display: none; }
+    }
+
+    @media (max-width: 576px) {
+      .modal-overlay {
+        padding: 1rem;
+      }
+
+      .modal-header {
+        padding: 1.5rem 1rem;
+        gap: 1rem;
+      }
+
+      .modal-body {
+        padding: 1.25rem;
+      }
+
+      .modal-book-meta {
+        min-width: 100%;
+      }
+
+      .modal-close {
+        position: relative;
+        margin-left: auto;
+      }
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #3A4FA0;
+      color: rgba(255,255,255,0.9);
+      padding: 2rem 0 1rem;
+      margin-top: 2.5rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 992px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+
+    .footer-brand h3 {
+      color: white;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.8rem;
+      opacity: 0.8;
+      line-height: 1.6;
+      margin-bottom: 0.625rem;
+    }
+
+    .footer-brand .open-status {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 0.625rem;
+      font-weight: 500;
+    }
+
+    .footer-col h4 {
+      color: white;
+      font-size: 0.875rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 0.375rem;
+    }
+
+    .footer-col ul li a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      min-height: 28px;
+      transition: color 0.3s ease;
+    }
+
+    .footer-col ul li a:hover {
+      color: rgba(255,255,255,0.95);
+    }
+
+    /* Social Links */
+    .footer-brand .social-links {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.625rem;
+    }
+
+    .social-btn {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: background 0.3s ease;
+    }
+
+    .social-btn:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* Footer Bottom */
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.2);
+      padding-top: 0.75rem;
+      padding-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.5rem;
+    }
+
+    .footer-bottom-content {
+      display: flex;
+      justify-content: center;
+    }
+
+    .footer-bottom-content span {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.75rem;
+      line-height: 1.5;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-bottom-links a {
+      color: rgba(255,255,255,0.65);
+      font-size: 0.75rem;
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-weight: 500;
+    }
+
+    .footer-bottom-links a:hover {
+      color: rgba(255,255,255,0.95);
+    }
+
+    .footer-bottom-links .divider {
+      color: rgba(255,255,255,0.35);
+      font-weight: 300;
+    }
+
+    @media (max-width: 576px) {
+      footer {
+        padding: 1.5rem 0 0.75rem;
+        margin-top: 1.5rem;
+      }
+
+      .footer-bottom-links {
+        flex-direction: column;
+        gap: 0.375rem;
+      }
+
+      .footer-bottom-links .divider {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>🏥 01 | ศูนย์แพทยศาสตร์ศึกษาชั้นคลินิก</span>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="#">📞 ติดต่อห้องสมุด</a>
+      <a href="#">🔗 OPAC</a>
+      <a href="#">🕐 เวลาทำการ</a>
+    </div>
+  </div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-inner">
+    <div class="logo-area">
+      <div class="logo-icon">📚</div>
+      <div class="logo-text">
+        <h1>ห้องสมุดแพทยศาสตร์</h1>
+        <span>Medical Library Portal</span>
+      </div>
+    </div>
+    <div class="header-search">
+      <input type="text" placeholder="ค้นหาหนังสือ ชื่อผู้แต่ง หรือ ISBN...">
+      <button class="search-btn">🔍</button>
+    </div>
+    <nav id="mainNav">
+      <a href="https://www.medicaleducationcentersps.com//">หน้าหลัก</a>
+      <a href="#" class="active">หนังสือใหม่</a>
+      <a href="#">OPAC</a>
+      <a href="#">วารสาร</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </div>
+</header>
+
+<!-- Breadcrumb -->
+<div class="breadcrumb-bar">
+  <div class="inner">
+    <a href="#">หน้าหลัก</a>
+    <span>›</span>
+    <strong style="color:var(--text);">แนะนำหนังสือใหม่</strong>
+  </div>
+</div>
+
+<!-- Hero / Carousel -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">อัปเดตล่าสุด เมษายน 2568</div>
+    <h2>หนังสือใหม่แนะนำ</h2>
+    <p>ทรัพยากรสารสนเทศทางการแพทย์ล่าสุด คัดสรรโดยบรรณารักษ์ผู้เชี่ยวชาญ</p>
+    <div class="carousel-wrap">
+      <div class="carousel">
+
+        <div class="carousel-card" onclick="openModal(0)">
+          <div class="book-cover c1">
+            <img src="img/P5.jpg" 
+                 alt="Harrison's Cover"
+                 style="width:100%; height:100%; object-fit:cover;"
+                 onerror="this.style.display='none'">
+            📖
+          </div>
+          <div class="book-info">
+            <div class="book-badge badge-new">NEW</div>
+            <h3>Harrison's Principles of Internal Medicine, 22nd Edition</h3>
+            <div class="author">Jameson, Fauci, Kasper et al.</div>
+            <div class="specialty-tag">🩺 อายุรศาสตร์</div>
+          </div>
+        </div>
+
+        <div class="carousel-card" onclick="openModal(1)">
+          <div class="book-cover c2">
+            <img src="img/P6.jpg" 
+                 alt="Williams Obstetrics Cover"
+                 style="width:100%; height:100%; object-fit:cover;"
+                 onerror="this.style.display='none'">
+            📗
+          </div>
+          <div class="book-info">
+            <div class="book-badge badge-rec">RECOMMENDED</div>
+            <h3>Williams Obstetrics, 26th Edition</h3>
+            <div class="author">Cunningham, Leveno, Dashe et al.</div>
+            <div class="specialty-tag">🤰 สูติศาสตร์-นรีเวชวิทยา</div>
+          </div>
+        </div>
+
+        <div class="carousel-card" onclick="openModal(2)">
+          <div class="book-cover c3">
+            <img src="img/P7.jpg" 
+                 alt="Nelson Pediatrics Cover"
+                 style="width:100%; height:100%; object-fit:cover;"
+                 onerror="this.style.display='none'">
+            📘
+          </div>
+          <div class="book-info">
+            <div class="book-badge badge-new">NEW</div>
+            <h3>Nelson Textbook of Pediatrics, 22nd Edition</h3>
+            <div class="author">Kliegman, St Geme, Blum et al.</div>
+            <div class="specialty-tag">👶 กุมารเวชศาสตร์</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Main Content -->
+<div class="main-content">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <!-- Stats -->
+    <div class="sidebar-card open">
+      <div class="sidebar-card-header">📊 สถิติทรัพยากร</div>
+      <div class="sidebar-card-body">
+        <div class="stat-card">
+          <div class="stat-label">หนังสือใหม่เดือนนี้</div>
+          <div class="stat-value">24</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">รวมหนังสือทั้งหมด</div>
+          <div class="stat-value">1,842</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">พร้อมให้ยืม</div>
+          <div class="stat-value" style="color:var(--success);">312</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter Toggle (Mobile) -->
+    <button class="sidebar-toggle" id="filterToggle">🔽 กรองและค้นหา</button>
+
+    <!-- Filter -->
+    <div class="sidebar-card">
+      <div class="sidebar-card-header">🔽 กรองและค้นหา</div>
+      <div class="sidebar-card-body">
+
+        <div class="filter-group">
+          <div class="filter-label">สาขาวิชา</div>
+          <label class="filter-check"><input type="checkbox" checked><span class="label-text">อายุรศาสตร์</span><span class="count">8</span></label>
+          <label class="filter-check"><input type="checkbox"><span class="label-text">ศัลยศาสตร์</span><span class="count">5</span></label>
+          <label class="filter-check"><input type="checkbox"><span class="label-text">กุมารเวชศาสตร์</span><span class="count">4</span></label>
+          <label class="filter-check"><input type="checkbox"><span class="label-text">สูติ-นรีเวชวิทยา</span><span class="count">3</span></label>
+          <label class="filter-check"><input type="checkbox"><span class="label-text">จักษุวิทยา</span><span class="count">2</span></label>
+          <label class="filter-check"><input type="checkbox"><span class="label-text">จิตเวชศาสตร์</span><span class="count">2</span></label>
+        </div>
+
+        <div class="filter-divider"></div>
+
+        <div class="filter-group">
+          <div class="filter-label">เดือนที่ได้รับ</div>
+          <label class="filter-check"><input type="checkbox" checked><span class="label-text">เมษายน 2568</span><span class="count">24</span></label>
+          <label class="filter-check"><input type="checkbox"><span class="label-text">มีนาคม 2568</span><span class="count">18</span></label>
+          <label class="filter-check"><input type="checkbox"><span class="label-text">กุมภาพันธ์ 2568</span><span class="count">15</span></label>
+        </div>
+
+        <div class="filter-divider"></div>
+
+        <div class="filter-group">
+          <div class="filter-label">สถานะ</div>
+          <label class="filter-check"><input type="checkbox"><span class="label-text">พร้อมให้ยืม</span><span class="count">18</span></label>
+          <label class="filter-check"><input type="checkbox"><span class="label-text">ถูกยืม</span><span class="count">6</span></label>
+        </div>
+
+        <div class="filter-divider"></div>
+
+        <div class="filter-group">
+          <div class="filter-label">เรียงลำดับ</div>
+          <select class="sort-select">
+            <option>ล่าสุด (ใหม่ → เก่า)</option>
+            <option>ชื่อเรื่อง (ก-ฮ)</option>
+            <option>สาขาวิชา</option>
+            <option>Recommended ก่อน</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- Book Grid -->
+  <div class="content-area">
+    <div class="content-header">
+      <div>
+        <h2>หนังสือใหม่ทั้งหมด <span class="result-count">พบ 24 รายการ</span></h2>
+      </div>
+      <div class="view-toggle">
+        <button class="view-btn active">⊞</button>
+        <button class="view-btn">☰</button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tab-row">
+      <button class="tab-btn active">ทั้งหมด</button>
+      <button class="tab-btn">อายุรศาสตร์</button>
+      <button class="tab-btn">ศัลยศาสตร์</button>
+      <button class="tab-btn">กุมารเวชศาสตร์</button>
+      <button class="tab-btn">สูติ-นรีเวชวิทยา</button>
+      <button class="tab-btn">อื่นๆ</button>
+    </div>
+
+    <!-- Books Grid -->
+    <div class="books-grid">
+
+      <div class="book-card" onclick="openModal(0)">
+        <div class="book-card-cover g1">
+          📖
+          <span class="card-badge cb-new">NEW</span>
+        </div>
+        <div class="book-card-body">
+          <div class="book-card-specialty">อายุรศาสตร์</div>
+          <div class="book-card-title">Harrison's Principles of Internal Medicine, 22nd Ed.</div>
+          <div class="book-card-author">Jameson et al. · McGraw-Hill · 2025</div>
+          <div class="book-card-footer">
+            <span class="book-card-year">WB 115 / H323 / 2025</span>
+            <span class="book-card-status status-avail">พร้อมยืม</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" onclick="openModal(1)">
+        <div class="book-card-cover g2">
+          <img src="img/P5.jpg" 
+               alt="Williams Obstetrics Cover"
+               style="width:100%; height:100%; object-fit:cover;"
+               onerror="this.style.display='none'">
+          📗
+          <span class="card-badge cb-rec">RECOMMENDED</span>
+        </div>
+        <div class="book-card-body">
+          <div class="book-card-specialty">สูติ-นรีเวชวิทยา</div>
+          <div class="book-card-title">Williams Obstetrics, 26th Edition</div>
+          <div class="book-card-author">Cunningham et al. · McGraw-Hill · 2025</div>
+          <div class="book-card-footer">
+            <span class="book-card-year">WQ 100 / W727 / 2025</span>
+            <span class="book-card-status status-avail">พร้อมยืม</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" onclick="openModal(2)">
+        <div class="book-card-cover g3">
+          <img src="img/P6.jpg" 
+               alt="Nelson Pediatrics Cover"
+               style="width:100%; height:100%; object-fit:cover;"
+               onerror="this.style.display='none'">
+          📘
+          <span class="card-badge cb-new">NEW</span>
+        </div>
+        <div class="book-card-body">
+          <div class="book-card-specialty">กุมารเวชศาสตร์</div>
+          <div class="book-card-title">Nelson Textbook of Pediatrics, 22nd Edition</div>
+          <div class="book-card-author">Kliegman et al. · Elsevier · 2025</div>
+          <div class="book-card-footer">
+            <span class="book-card-year">WS 100 / N425 / 2025</span>
+            <span class="book-card-status status-borrow">ถูกยืม</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" onclick="openModal(3)">
+        <div class="book-card-cover g4">
+          <img src="img/P7.jpg" 
+               alt="Schwartz's Surgery Cover"
+               style="width:100%; height:100%; object-fit:cover;"
+               onerror="this.style.display='none'">
+          📙
+          <span class="card-badge cb-new">NEW</span>
+        </div>
+        <div class="book-card-body">
+          <div class="book-card-specialty">ศัลยศาสตร์</div>
+          <div class="book-card-title">Schwartz's Principles of Surgery, 12th Edition</div>
+          <div class="book-card-author">Brunicardi et al. · McGraw-Hill · 2024</div>
+          <div class="book-card-footer">
+            <span class="book-card-year">WO 100 / S399 / 2024</span>
+            <span class="book-card-status status-avail">พร้อมยืม</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" onclick="openModal(4)">
+        <div class="book-card-cover g5">
+          <img src="img/P4.jpg" 
+               alt="Kanski's Clinical Ophthalmology Cover"
+               style="width:100%; height:100%; object-fit:cover;"
+               onerror="this.style.display='none'">
+          📓
+          <span class="card-badge cb-rec">RECOMMENDED</span>
+        </div>
+        <div class="book-card-body">
+          <div class="book-card-specialty">จักษุวิทยา</div>
+          <div class="book-card-title">Kanski's Clinical Ophthalmology, 10th Edition</div>
+          <div class="book-card-author">Brad Bowling · Elsevier · 2024</div>
+          <div class="book-card-footer">
+            <span class="book-card-year">WW 140 / K16 / 2024</span>
+            <span class="book-card-status status-avail">พร้อมยืม</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="book-card" onclick="openModal(5)">
+        <div class="book-card-cover g6">
+          <img src="img/P3.jpg" 
+               alt="Kaplan & Sadock's Psychiatry Cover"
+               style="width:100%; height:100%; object-fit:cover;"
+               onerror="this.style.display='none'">
+          📕
+          <span class="card-badge cb-new">NEW</span>
+        </div>
+        <div class="book-card-body">
+          <div class="book-card-specialty">จิตเวชศาสตร์</div>
+          <div class="book-card-title">Kaplan & Sadock's Synopsis of Psychiatry, 12th Edition</div>
+          <div class="book-card-author">Sadock, Sadock, Ruiz · LWW · 2024</div>
+          <div class="book-card-footer">
+            <span class="book-card-year">WM 100 / K17 / 2024</span>
+            <span class="book-card-status status-avail">พร้อมยืม</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Book Detail Modal -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal">
+    <div class="modal-header" style="position:relative;">
+      <div class="modal-book-cover g1" id="modal-cover">📖</div>
+      <div class="modal-book-meta">
+        <span class="modal-badge" id="modal-badge">NEW</span>
+        <h2 id="modal-title">Harrison's Principles of Internal Medicine</h2>
+        <div class="author" id="modal-author">Jameson, Fauci, Kasper et al.</div>
+        <div class="specialty" id="modal-specialty">🩺 อายุรศาสตร์</div>
+      </div>
+      <button class="modal-close" onclick="closeModalBtn()">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <div class="modal-section">
+        <div class="modal-section-title">Metadata</div>
+        <div class="metadata-grid" id="modal-metadata"></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">Abstract / บทคัดย่อ</div>
+        <div class="abstract" id="modal-abstract"></div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">ที่ตั้งและเลขเรียก</div>
+        <div class="location-box">
+          <div class="loc-icon">📍</div>
+          <div>
+            <div class="loc-label">สถานที่จัดเก็บ</div>
+            <div class="loc-value" id="modal-location">ชั้น 2 · ห้องสมุดแพทยศาสตร์</div>
+          </div>
+          <div style="margin-left:auto;">
+            <div class="loc-label">Call Number</div>
+            <div class="loc-value" id="modal-callno">WB 115 / H323 / 2025</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <div class="modal-section-title">สถานะและการยืม</div>
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <span class="avail-badge" id="modal-avail">พร้อมให้ยืม</span>
+          <button class="read-btn" id="modal-read" onclick="openReader(currentBook)">📖 เปิดอ่าน E-Book</button>
+          <a href="#" class="opac-btn">🔗 ดูใน OPAC</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- E-Book Reader (Full-screen) -->
+<div class="reader-overlay" id="reader">
+  <div class="reader-topbar">
+    <span style="font-size:1.25rem;">📖</span>
+    <div class="reader-title" id="reader-title">
+      กำลังเปิดหนังสือ...
+      <small id="reader-subtitle"></small>
+    </div>
+    <div class="reader-actions">
+      <a class="reader-btn" id="reader-newtab" href="#" target="_blank" rel="noopener">
+        🔗 <span class="btn-label">เปิดแท็บใหม่</span>
+      </a>
+      <a class="reader-btn" id="reader-download" href="#" download>
+        ⬇️ <span class="btn-label">ดาวน์โหลด</span>
+      </a>
+      <button class="reader-btn close-btn" onclick="closeReader()">
+        ✕ <span class="btn-label">ปิด</span>
+      </button>
+    </div>
+  </div>
+  <div class="reader-frame-wrap">
+    <div class="reader-loading" id="reader-loading">
+      <div class="reader-spinner"></div>
+      <div>กำลังโหลดหนังสือ กรุณารอสักครู่...</div>
+    </div>
+    <iframe id="reader-frame" title="E-Book Reader" onload="document.getElementById('reader-loading').style.display='none'"></iframe>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <!-- Brand Section -->
+      <div class="footer-brand">
+        <h3>📚 ห้องสมุดทางการแพทย์</h3>
+        <p>ศูนย์กลางทรัพยากรสารสนเทศทางการแพทย์ สนับสนุนการเรียนการสอน วิจัย และการดูแลผู้ป่วย</p>
+        <div class="open-status">เปิดให้บริการ วันนี้</div>
+        <div class="social-links">
+          <a href="#facebook" class="social-btn" aria-label="Facebook">📘</a>
+          <a href="#line" class="social-btn" aria-label="Line">💬</a>
+          <a href="mailto:medlib@med.th" class="social-btn" aria-label="Email">📧</a>
+        </div>
+      </div>
+
+      <!-- Resources Column -->
+      <div class="footer-col">
+        <h4>ทรัพยากร</h4>
+        <ul>
+          <li><a href="#">หนังสือและสิ่งพิมพ์</a></li>
+          <li><a href="#">ฐานข้อมูลออนไลน์</a></li>
+          <li><a href="#">E-Books</a></li>
+          <li><a href="#">E-Journals</a></li>
+          <li><a href="#">หนังสือเข้าใหม่</a></li>
+        </ul>
+      </div>
+
+      <!-- Services Column -->
+      <div class="footer-col">
+        <h4>บริการ</h4>
+        <ul>
+          <li><a href="#">ยืม–คืนหนังสือ</a></li>
+          <li><a href="#">บริการสืบค้น</a></li>
+          <li><a href="#">Document Delivery</a></li>
+          <li><a href="#">อบรมการใช้งาน</a></li>
+          <li><a href="#">OPAC</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact Column -->
+      <div class="footer-col">
+        <h4>ติดต่อเรา</h4>
+        <ul>
+          <li><a href="tel:044220322">📞 0-4422-0322</a></li>
+          <li><a href="mailto:medlib@med.th">✉️ medlib@med.th</a></li>
+          <li><a href="#">📍 ชั้น 2 อาคารแพทยศาสตร์</a></li>
+          <li><a href="#">จ–ศ 08:00–20:00 น.</a></li>
+          <li><a href="#">ส–อา 09:00–17:00 น.</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Footer Bottom: Copyright & Links (Centered) -->
+    <div class="footer-bottom">
+      <div class="footer-bottom-content">
+        <span>© 2026 ห้องสมุดทางการแพทย์ คณะแพทยศาสตร์ | Medical Library, Faculty of Medicine</span>
+      </div>
+      <div class="footer-bottom-links">
+        <a href="#privacy-policy">นโยบายความเป็นส่วนตัว</a>
+        <span class="divider">|</span>
+        <a href="#pdpa">PDPA</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const books = [
+    {
+      cover: 'g1', icon: '📖', badge: 'NEW', badgeClass: 'cb-new',
+      title: "Harrison's Principles of Internal Medicine, 22nd Edition",
+      author: "Jameson, Fauci, Kasper, Hauser, Longo, Loscalzo",
+      specialty: "🩺 อายุรศาสตร์",
+      publisher: "McGraw-Hill Education", year: "2025", edition: "22nd",
+      isbn: "978-1264286706", pages: "4,200",
+      callno: "WB 115 / H323 / 2025",
+      pdfUrl: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf", // TODO: เปลี่ยนเป็นไฟล์จริง เช่น "pdf/harrison.pdf"
+      location: "ชั้น 2 · ห้องสมุดแพทยศาสตร์",
+      abstract: "ตำราอายุรศาสตร์มาตรฐานระดับโลก ครอบคลุมหลักการและการปฏิบัติด้านอายุรศาสตร์ ฉบับนี้ได้รับการปรับปรุงให้ทันสมัยด้วยข้อมูลล่าสุดด้าน Genomic Medicine, Immunotherapy และ Precision Medicine พร้อม Clinical Case Studies ที่ช่วยเสริมทักษะการวินิจฉัย",
+      avail: true
+    },
+    {
+      cover: 'g2', icon: '📗', badge: 'RECOMMENDED', badgeClass: 'cb-rec',
+      title: "Williams Obstetrics, 26th Edition",
+      author: "Cunningham, Leveno, Dashe, Hoffman, Spong, Sheffield",
+      specialty: "🤰 สูติ-นรีเวชวิทยา",
+      publisher: "McGraw-Hill Education", year: "2025", edition: "26th",
+      isbn: "978-1260470178", pages: "1,568",
+      callno: "WQ 100 / W727 / 2025",
+      pdfUrl: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf", // TODO: เปลี่ยนเป็นไฟล์จริง เช่น "pdf/williams.pdf"
+      location: "ชั้น 2 · ห้องสมุดแพทยศาสตร์",
+      abstract: "ตำราสูติศาสตร์มาตรฐานที่ใช้กันแพร่หลายที่สุดในโลก ฉบับที่ 26 ปรับปรุงเนื้อหาด้าน Maternal-Fetal Medicine, Fetal Imaging และ High-Risk Pregnancy อย่างครอบคลุม เหมาะสำหรับแพทย์ประจำบ้านและอาจารย์แพทย์สาขาสูติ-นรีเวชวิทยา",
+      avail: true
+    },
+    {
+      cover: 'g3', icon: '📘', badge: 'NEW', badgeClass: 'cb-new',
+      title: "Nelson Textbook of Pediatrics, 22nd Edition",
+      author: "Kliegman, St Geme, Blum, Shah, Tasker, Wilson",
+      specialty: "👶 กุมารเวชศาสตร์",
+      publisher: "Elsevier", year: "2025", edition: "22nd",
+      isbn: "978-0323882521", pages: "3,906",
+      callno: "WS 100 / N425 / 2025",
+      pdfUrl: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf", // TODO: เปลี่ยนเป็นไฟล์จริง เช่น "pdf/nelson.pdf"
+      location: "ชั้น 2 · ห้องสมุดแพทยศาสตร์",
+      abstract: "ตำรากุมารเวชศาสตร์ที่ครอบคลุมที่สุด อัปเดตเนื้อหาล่าสุดด้านโรคพันธุกรรม โรคติดเชื้ออุบัติใหม่ และการดูแลสุขภาพเด็กแบบองค์รวม เนื้อหาใหม่ด้าน Child Development และ Pediatric Nutrition",
+      avail: false
+    },
+    {
+      cover: 'g4', icon: '📙', badge: 'NEW', badgeClass: 'cb-new',
+      title: "Schwartz's Principles of Surgery, 12th Edition",
+      author: "Brunicardi, Andersen, Billiar, Dunn, Hunter, Matthews",
+      specialty: "⚕️ ศัลยศาสตร์",
+      publisher: "McGraw-Hill Education", year: "2024", edition: "12th",
+      isbn: "978-1264268399", pages: "1,952",
+      callno: "WO 100 / S399 / 2024",
+      pdfUrl: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf", // TODO: เปลี่ยนเป็นไฟล์จริง เช่น "pdf/schwartz.pdf"
+      location: "ชั้น 2 · ห้องสมุดแพทยศาสตร์",
+      abstract: "ตำราศัลยศาสตร์มาตรฐาน ครอบคลุมหลักการศัลยศาสตร์ตั้งแต่พื้นฐานจนถึงศัลยกรรมเฉพาะทาง ฉบับนี้ปรับปรุงเนื้อหา Minimally Invasive Surgery, Robotic Surgery และ Surgical Oncology",
+      avail: true
+    },
+    {
+      cover: 'g5', icon: '📓', badge: 'RECOMMENDED', badgeClass: 'cb-rec',
+      title: "Kanski's Clinical Ophthalmology, 10th Edition",
+      author: "Brad Bowling",
+      specialty: "👁️ จักษุวิทยา",
+      publisher: "Elsevier", year: "2024", edition: "10th",
+      isbn: "978-0702084218", pages: "928",
+      callno: "WW 140 / K16 / 2024",
+      pdfUrl: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf", // TODO: เปลี่ยนเป็นไฟล์จริง เช่น "pdf/kanski.pdf"
+      location: "ชั้น 2 · ห้องสมุดแพทยศาสตร์",
+      abstract: "ตำราจักษุวิทยาที่มีภาพประกอบคุณภาพสูงและเป็นที่นิยมมากที่สุดในโลก ฉบับนี้ปรับปรุงเนื้อหาด้าน OCT Imaging, Anti-VEGF Therapy และ Ocular Genetics อย่างครบถ้วน",
+      avail: true
+    },
+    {
+      cover: 'g6', icon: '📕', badge: 'NEW', badgeClass: 'cb-new',
+      title: "Kaplan & Sadock's Synopsis of Psychiatry, 12th Edition",
+      author: "Sadock BJ, Sadock VA, Ruiz P",
+      specialty: "🧠 จิตเวชศาสตร์",
+      publisher: "Lippincott Williams & Wilkins", year: "2024", edition: "12th",
+      isbn: "978-1975173425", pages: "1,120",
+      callno: "WM 100 / K17 / 2024",
+      pdfUrl: "https://mozilla.github.io/pdf.js/web/compressed.tracemonkey-pldi-09.pdf", // TODO: เปลี่ยนเป็นไฟล์จริง เช่น "pdf/kaplan.pdf"
+      location: "ชั้น 2 · ห้องสมุดแพทยศาสตร์",
+      abstract: "ตำราจิตเวชศาสตร์ฉบับย่อที่ได้รับความนิยมสูงสุด ครอบคลุม DSM-5-TR ฉบับล่าสุด การวินิจฉัยโรคจิตเวช การรักษาด้วยยา และจิตบำบัดรูปแบบต่างๆ เหมาะสำหรับการเตรียมสอบบอร์ดจิตเวชศาสตร์",
+      avail: true
+    }
+  ];
+
+  // Navigation toggle
+  const navToggle = document.getElementById('navToggle');
+  const mainNav = document.getElementById('mainNav');
+  
+  navToggle.addEventListener('click', function() {
+    mainNav.classList.toggle('active');
+  });
+
+  // Close nav when link clicked
+  mainNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', function() {
+      mainNav.classList.remove('active');
+    });
+  });
+
+  // Filter toggle for mobile
+  const filterToggle = document.getElementById('filterToggle');
+  if (filterToggle) {
+    filterToggle.addEventListener('click', function() {
+      const filterCard = this.nextElementSibling;
+      filterCard.classList.toggle('open');
+    });
+  }
+
+  let currentBook = 0;
+
+  function openModal(idx) {
+    currentBook = idx;
+    const b = books[idx];
+    document.getElementById('modal-cover').className = 'modal-book-cover ' + b.cover;
+    document.getElementById('modal-cover').textContent = b.icon;
+    document.getElementById('modal-badge').textContent = b.badge;
+    document.getElementById('modal-badge').style.background = b.badge === 'NEW' ? 'var(--accent)' : 'var(--success)';
+    document.getElementById('modal-badge').style.color = b.badge === 'NEW' ? '#1A2340' : 'white';
+    document.getElementById('modal-title').textContent = b.title;
+    document.getElementById('modal-author').textContent = b.author;
+    document.getElementById('modal-specialty').textContent = b.specialty;
+    document.getElementById('modal-abstract').textContent = b.abstract;
+    document.getElementById('modal-location').textContent = b.location;
+    document.getElementById('modal-callno').textContent = b.callno;
+    const avail = document.getElementById('modal-avail');
+    avail.textContent = b.avail ? 'พร้อมให้ยืม' : 'ถูกยืมออก';
+    avail.style.background = b.avail ? 'var(--success-light)' : '#FFF3E0';
+    avail.style.color = b.avail ? 'var(--success)' : '#E65100';
+    document.getElementById('modal-metadata').innerHTML = `
+      <div class="meta-item"><div class="meta-label">สำนักพิมพ์</div><div class="meta-value">${b.publisher}</div></div>
+      <div class="meta-item"><div class="meta-label">ปีพิมพ์</div><div class="meta-value">${b.year}</div></div>
+      <div class="meta-item"><div class="meta-label">Edition</div><div class="meta-value">${b.edition}</div></div>
+      <div class="meta-item"><div class="meta-label">จำนวนหน้า</div><div class="meta-value">${b.pages} หน้า</div></div>
+      <div class="meta-item"><div class="meta-label">ISBN</div><div class="meta-value">${b.isbn}</div></div>
+      <div class="meta-item"><div class="meta-label">สาขาวิชา</div><div class="meta-value">${b.specialty.replace(/[^\w\s]/gu, '').trim()}</div></div>
+    `;
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(e) {
+    if (e.target === document.getElementById('modal')) closeModalBtn();
+  }
+  
+  function closeModalBtn() {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // ===== E-Book Reader =====
+  function openReader(idx) {
+    const b = books[idx];
+    if (!b.pdfUrl) {
+      alert('ยังไม่มีไฟล์ E-Book สำหรับเล่มนี้');
+      return;
+    }
+    document.getElementById('reader-title').childNodes[0].nodeValue = b.title + ' ';
+    document.getElementById('reader-subtitle').textContent = b.author + ' · ' + b.publisher + ' · ' + b.year;
+    document.getElementById('reader-newtab').href = b.pdfUrl;
+    document.getElementById('reader-download').href = b.pdfUrl;
+    // แสดง spinner แล้วค่อยโหลด PDF ลง iframe
+    document.getElementById('reader-loading').style.display = 'flex';
+    document.getElementById('reader-frame').src = b.pdfUrl + '#view=FitH';
+    document.getElementById('reader').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeReader() {
+    document.getElementById('reader').classList.remove('open');
+    document.getElementById('reader-frame').src = 'about:blank'; // หยุดโหลด/คืนหน่วยความจำ
+    document.body.style.overflow = '';
+  }
+
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // View toggle
+  document.querySelectorAll('.view-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // Close modal when pressing Escape
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      if (document.getElementById('reader').classList.contains('open')) {
+        closeReader();
+      } else {
+        closeModalBtn();
+      }
+    }
+  });
+</script>
+</body>
+</html>
