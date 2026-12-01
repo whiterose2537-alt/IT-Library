@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ฐานข้อมูล eBooks | ห้องสมุดศูนย์แพทยศาสตร์ศึกษา</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00a896;
+            --primary-light: #1fbf8f;
+            --primary-dark: #007a6a;
+            --secondary: #ff6b6b;
+            --accent-blue: #00d4ff;
+            --accent-purple: #9d4edd;
+            --accent-pink: #ff006e;
+            --accent-pink-light: #ff4081;
+            --accent-pink-soft: #f06292;
+            --accent-orange: #ff9500;
+            --accent-green: #3ede89;
+            --accent-yellow: #ffd60a;
+            --text-dark: #1a1a2e;
+            --text-light: #555;
+            --bg-light: #f0f7ff;
+            --white: #ffffff;
+            --border: #e0f0ff;
+            --shadow: 0 2px 8px rgba(0, 168, 150, 0.12);
+            --shadow-hover: 0 8px 16px rgba(0, 168, 150, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'IBM Plex Sans Thai', 'IBM Plex Sans', sans-serif;
+            background: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ════════════════════════════ HEADER ════════════════════════════ */
+        .header-top {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: clamp(11px, 2vw, 13px);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            min-width: 0;
+            flex: 1 1 auto;
+            font-size: clamp(11px, 2.5vw, 14px);
+        }
+
+        .language-switch {
+            display: flex;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: var(--white);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 11px;
+            font-weight: 500;
+        }
+
+        .lang-btn.active {
+            background: var(--white);
+            color: var(--primary);
+        }
+
+        .lang-btn:hover {
+            border-color: var(--white);
+        }
+
+        /* Navigation */
+        .nav-container {
+            background: var(--white);
+            padding: 1rem;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.6rem 1rem;
+            border: 2px solid var(--border);
+            background: var(--white);
+            color: var(--text-dark);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: clamp(12px, 2vw, 14px);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(0, 168, 150, 0.05);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: var(--white);
+            border-color: var(--primary-light);
+            box-shadow: 0 4px 12px rgba(0, 168, 150, 0.3);
+        }
+
+        .nav-btn.accent {
+            color: var(--secondary);
+            border-color: var(--secondary);
+        }
+
+        .nav-btn.accent:hover {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent-pink) 100%);
+            color: var(--white);
+        }
+
+        /* ════════════════════════════ HERO SECTION ════════════════════════════ */
+        .hero {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 1rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (min-width: 993px) {
+            .hero {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+                padding: 2rem;
+            }
+        }
+
+        .hero-content h1 {
+            font-size: clamp(28px, 6vw, 42px);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-pink-light) 40%, var(--accent-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: clamp(14px, 2.5vw, 15px);
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-chart {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 350px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 993px) {
+            .hero-chart {
+                max-width: none;
+            }
+        }
+
+        /* Circular Chart */
+        .donut-chart {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+            aspect-ratio: 1 / 1;
+        }
+
+        .donut-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.1));
+        }
+
+        /* ════════════════════════════ STATS SECTION ════════════════════════════ */
+        .stats-section {
+            background: linear-gradient(135deg, rgba(255, 192, 203, 0.1) 0%, rgba(240, 98, 146, 0.08) 50%, rgba(0, 168, 150, 0.08) 100%);
+            margin: 2rem auto;
+            max-width: 1400px;
+            padding: 2rem 1rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(240, 98, 146, 0.2);
+        }
+
+        @media (min-width: 577px) {
+            .stats-section {
+                padding: 3rem 2rem;
+            }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        @media (min-width: 577px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-icon {
+            font-size: clamp(32px, 8vw, 48px);
+            margin-bottom: 0.75rem;
+        }
+
+        .stat-number {
+            font-size: clamp(24px, 5vw, 32px);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-green) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: clamp(12px, 2vw, 14px);
+            color: var(--text-light);
+        }
+
+        /* ════════════════════════════ INTRO SECTION ════════════════════════════ */
+        .intro-section {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+
+        .intro-card {
+            background: linear-gradient(135deg, rgba(0, 168, 150, 0.05) 0%, rgba(31, 191, 143, 0.05) 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0, 168, 150, 0.2);
+        }
+
+        @media (min-width: 577px) {
+            .intro-card {
+                padding: 2rem;
+            }
+        }
+
+        .intro-card h3 {
+            font-size: clamp(16px, 4vw, 18px);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .intro-card p {
+            font-size: clamp(13px, 2.5vw, 14px);
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* ════════════════════════════ FILTER SECTION ════════════════════════════ */
+        .filter-section {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 1.5rem 1rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(240, 98, 146, 0.08) 0%, rgba(255, 64, 129, 0.06) 100%);
+            border-radius: 12px;
+            border: 1px solid rgba(240, 98, 146, 0.15);
+        }
+
+        @media (min-width: 577px) {
+            .filter-section {
+                padding: 1.5rem 2rem;
+            }
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: clamp(13px, 2vw, 14px);
+            white-space: nowrap;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid var(--border);
+            background: var(--white);
+            color: var(--text-dark);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: clamp(12px, 2vw, 13px);
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--accent-pink-light);
+            color: var(--accent-pink-light);
+            background: rgba(255, 64, 129, 0.05);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--accent-pink-light) 0%, var(--accent-pink-soft) 100%);
+            color: var(--white);
+            border-color: var(--accent-pink);
+            box-shadow: 0 4px 12px rgba(255, 64, 129, 0.3);
+        }
+
+        /* ════════════════════════════ SECTION HEADER ════════════════════════════ */
+        .section-header {
+            max-width: 1400px;
+            margin: 2rem auto 1.5rem;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 577px) {
+            .section-header {
+                padding: 0 2rem;
+            }
+        }
+
+        .section-label {
+            font-size: clamp(10px, 2vw, 11px);
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        .section-title {
+            font-size: clamp(20px, 5vw, 24px);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-pink-light) 50%, var(--accent-purple) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            font-size: clamp(13px, 2vw, 14px);
+            color: var(--text-light);
+        }
+
+        /* ════════════════════════════ CARDS CAROUSEL ════════════════════════════ */
+        .cards-carousel {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 577px) {
+            .cards-carousel {
+                padding: 0 2rem;
+            }
+        }
+
+        .carousel-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 577px) {
+            .carousel-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 993px) {
+            .carousel-container {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+
+        .research-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(240, 98, 146, 0.15);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .research-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(255, 64, 129, 0.2);
+            border-color: var(--accent-pink-light);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            padding: 1rem;
+        }
+
+        @media (min-width: 577px) {
+            .card-image {
+                height: 200px;
+            }
+        }
+
+        .card-body {
+            padding: 1.25rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-year {
+            font-size: clamp(11px, 2vw, 12px);
+            color: var(--accent-pink-light);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .card-title {
+            font-size: clamp(14px, 2.5vw, 15px);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-pink-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .card-button {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-green) 100%);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: clamp(12px, 2vw, 13px);
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0, 168, 150, 0.3);
+        }
+
+        .card-button:hover {
+            background: linear-gradient(135deg, var(--accent-green) 0%, var(--primary) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 168, 150, 0.4);
+        }
+
+        /* ════════════════════════════ CTA BUTTON ════════════════════════════ */
+        .cta-section {
+            text-align: center;
+            margin: 3rem 0;
+            padding: 0 1rem;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 2px solid var(--primary);
+            background: linear-gradient(135deg, rgba(0, 168, 150, 0.1) 0%, rgba(31, 191, 143, 0.1) 100%);
+            color: var(--primary);
+            padding: 0.75rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: clamp(13px, 2.5vw, 14px);
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-green) 100%);
+            color: var(--white);
+            border-color: var(--accent-green);
+            box-shadow: 0 4px 12px rgba(0, 168, 150, 0.3);
+        }
+
+        /* ════════════════════════════ TABLE SECTION ════════════════════════════ */
+        .table-section {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 577px) {
+            .table-section {
+                padding: 0 2rem;
+            }
+        }
+
+        .table-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .table-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-pink-light) 100%);
+            color: var(--white);
+            padding: 1.25rem;
+            font-weight: 600;
+            font-size: clamp(14px, 2.5vw, 15px);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: clamp(12px, 2vw, 14px);
+            min-width: 500px;
+        }
+
+        thead tr {
+            background: #f0f0f0;
+            border-bottom: 2px solid var(--border);
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            color: var(--primary);
+            font-size: clamp(11px, 1.8vw, 13px);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        @media (min-width: 577px) {
+            th {
+                padding: 1rem 1.5rem;
+            }
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            font-size: clamp(12px, 2vw, 13px);
+        }
+
+        @media (min-width: 577px) {
+            td {
+                padding: 1rem 1.5rem;
+            }
+        }
+
+        tr:hover {
+            background: #fafafa;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .td-name {
+            font-weight: 600;
+        }
+
+        /* ════════════════════════════ FOOTER ════════════════════════════ */
+        footer {
+            background: #3A4FA0;
+            color: rgba(255,255,255,0.85);
+            padding: clamp(1.5rem, 4vw, 2.5rem) 1rem clamp(1rem, 2vw, 1.5rem);
+            margin-top: 4rem;
+        }
+
+        .footer-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 577px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 993px) {
+            .footer-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-size: clamp(13px, 2.5vw, 16px);
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-col p {
+            font-size: clamp(12px, 2vw, 13px);
+            opacity: 0.78;
+            line-height: 1.75;
+            margin-bottom: 1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-col ul li a {
+            color: rgba(255,255,255,0.72);
+            font-size: clamp(12px, 2vw, 13px);
+            text-decoration: none;
+            cursor: pointer;
+            line-height: 1.5;
+            display: inline-block;
+            min-height: 32px;
+            align-items: center;
+            transition: color 0.3s ease;
+            word-break: break-word;
+        }
+
+        .footer-col ul li a:hover {
+            color: rgba(255,255,255,0.95);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding-top: 1.5rem;
+            text-align: center;
+            font-size: clamp(10px, 1.8vw, 12px);
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+        }
+
+        /* ════════════════════════════ RESPONSIVE UTILITIES ════════════════════════════ */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Mobile-first media queries */
+        @media (max-width: 576px) {
+            main {
+                padding: 1rem 0;
+            }
+
+            .nav-wrapper {
+                gap: 0.25rem;
+            }
+
+            .nav-btn {
+                padding: 0.5rem 0.75rem;
+                gap: 0.25rem;
+            }
+
+            .filter-section {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .filter-label {
+                width: 100%;
+            }
+
+            .filter-buttons {
+                width: 100%;
+            }
+        }
+
+        /* Tablet optimizations */
+        @media (min-width: 577px) and (max-width: 992px) {
+            main {
+                padding: 1.5rem 0;
+            }
+        }
+
+        /* Desktop optimizations */
+        @media (min-width: 993px) {
+            main {
+                padding: 2rem 0;
+            }
+        }
+
+        /* Touch-friendly button sizes */
+        @media (hover: none) and (pointer: coarse) {
+            .nav-btn,
+            .filter-btn,
+            .card-button,
+            .cta-button,
+            .lang-btn {
+                min-height: 44px;
+                min-width: 44px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER TOP -->
+<div class="header-top">
+    <div class="header-logo">📚 ห้องสมุดศูนย์แพทยศาสตร์ศึกษา</div>
+    <div class="language-switch">
+        <button class="lang-btn active">TH</button>
+        <button class="lang-btn">EN</button>
+    </div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav-container">
+    <div class="nav-wrapper">
+        <button class="nav-btn">🏠 หน้าหลัก</button>
+        <button class="nav-btn active">📚 ฐานข้อมูล eBooks</button>
+        <button class="nav-btn">📰 วารสาร</button>
+        <button class="nav-btn">🎓 คู่มือการใช้งาน</button>
+        <button class="nav-btn">❓ FAQ</button>
+        <button class="nav-btn accent">📞 ติดต่อเรา</button>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>แหล่งรวมความรู้<br>ทางการแพทย์<br>เพื่อการเรียนรู้และการวิจัย</h1>
+            <p>ห้องสมุดศูนย์แพทยศาสตร์ศึกษา 01 ได้รวบรวมฐานข้อมูลหนังสือเอิเล็กทรอนิกส์ชั้นนำระดับนานาชาติ เพื่อสนับสนุนการเรียนการสอน การค้นคว้าวิจัย และการปฏิบัติงานทางคลินิก ทรัพยากรเหล่านี้ช่วยเพิ่มประสิทธิภาพการเข้าถึงองค์ความรู้ทางการแพทย์ และยกระดับคุณภาพการดูแลผู้ป่วยอย่างแท้จริง</p>
+        </div>
+        <div class="hero-chart">
+            <div class="donut-chart">
+                <svg class="donut-svg" viewBox="0 0 200 200">
+                    <defs>
+                        <radialGradient id="glowGradient" cx="50%" cy="50%">
+                            <stop offset="0%" style="stop-color:#f39c12;stop-opacity:0.15" />
+                            <stop offset="100%" style="stop-color:#0d6e6e;stop-opacity:0" />
+                        </radialGradient>
+                        <linearGradient id="leftBookGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#0d6e6e;stop-opacity:1" />
+                        </linearGradient>
+                        <linearGradient id="rightBookGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff6b6b;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#f39c12;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <circle cx="100" cy="100" r="95" fill="url(#glowGradient)"/>
+                    
+                    <g id="leftBook">
+                        <path d="M 50 40 L 100 40 L 100 160 L 50 160 Q 45 160 45 155 L 45 45 Q 45 40 50 40 Z" 
+                              fill="url(#leftBookGradient)" filter="drop-shadow(2px 2px 4px rgba(0,0,0,0.15))"/>
+                        
+                        <rect x="55" y="50" width="35" height="2" fill="white" opacity="0.6" rx="1"/>
+                        <rect x="55" y="65" width="30" height="1.5" fill="white" opacity="0.5" rx="1"/>
+                        <rect x="55" y="78" width="35" height="1.5" fill="white" opacity="0.5" rx="1"/>
+                        <rect x="55" y="91" width="28" height="1.5" fill="white" opacity="0.5" rx="1"/>
+                        <rect x="55" y="104" width="32" height="1.5" fill="white" opacity="0.5" rx="1"/>
+                        <rect x="55" y="117" width="30" height="1.5" fill="white" opacity="0.5" rx="1"/>
+                        <rect x="55" y="130" width="35" height="2" fill="white" opacity="0.6" rx="1"/>
+                    </g>
+                    
+                    <g id="rightBook">
+                        <path d="M 100 40 L 150 40 Q 155 40 155 45 L 155 155 Q 155 160 150 160 L 100 160 Z" 
+                              fill="url(#rightBookGradient)" filter="drop-shadow(-2px 2px 4px rgba(0,0,0,0.15))"/>
+                        
+                        <rect x="110" y="50" width="35" height="2" fill="white" opacity="0.6" rx="1"/>
+                        <rect x="110" y="65" width="30" height="1.5" fill="white" opacity="0.5" rx="1"/>
+                        <rect x="110" y="78" width="35" height="1.5" fill="white" opacity="0.5" rx="1"/>
+                        <rect x="110" y="91" width="28" height="1.5" fill="white" opacity="0.5" rx="1"/>
+                        <rect x="110" y="104" width="32" height="1.5" fill="white" opacity="0.5" rx="1"/>
+                        <rect x="110" y="117" width="30" height="1.5" fill="white" opacity="0.5" rx="1"/>
+                        <rect x="110" y="130" width="35" height="2" fill="white" opacity="0.6" rx="1"/>
+                    </g>
+                    
+                    <line x1="100" y1="35" x2="100" y2="165" stroke="#333" stroke-width="2" opacity="0.3"/>
+                    
+                    <path d="M 45 40 L 50 40 L 50 45 Q 50 40 55 40" fill="#00b4d8" opacity="0.4"/>
+                    <path d="M 155 40 L 150 40 L 150 45 Q 150 40 145 40" fill="#ff8c42" opacity="0.4"/>
+                    
+                    <circle cx="80" cy="175" r="4" fill="#00d4ff" opacity="0.7"/>
+                    <circle cx="100" cy="178" r="4" fill="#f39c12" opacity="0.7"/>
+                    <circle cx="120" cy="175" r="4" fill="#ff6b6b" opacity="0.7"/>
+                    
+                    <text x="100" y="105" text-anchor="middle" font-size="28" font-weight="700" 
+                          fill="#0d6e6e" letter-spacing="2">eBook</text>
+                    <text x="100" y="122" text-anchor="middle" font-size="11" font-weight="500" 
+                          fill="#666" opacity="0.7">DATABASE</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="stats-section">
+        <div style="padding: 0 1rem;">
+            <h3 style="font-size: clamp(16px, 4vw, 18px); background: linear-gradient(135deg, var(--primary) 0%, var(--accent-purple) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 700; margin-bottom: 0.5rem;">สถิติฐานข้อมูล eBooks</h3>
+            <p style="font-size: clamp(12px, 2vw, 13px); color: var(--text-light);">รายงานการเข้าถึงและใช้งานทรัพยากร</p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-icon" style="color: var(--accent-pink-light);">👁️</div>
+                <div class="stat-number">1,200+</div>
+                <div class="stat-label">หนังสือเอิเล็กทรอนิกส์</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon" style="color: var(--accent-pink-soft);">📅</div>
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">เข้าถึงได้ตลอดเวลา</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon" style="color: var(--accent-pink);">👥</div>
+                <div class="stat-number">5+</div>
+                <div class="stat-label">ผู้ให้บริการชั้นนำ</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon" style="color: var(--accent-pink-light);">⚡</div>
+                <div class="stat-number">Full-text</div>
+                <div class="stat-label">เนื้อหาฉบับสมบูรณ์</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRO SECTION -->
+    <section class="intro-section">
+        <div class="intro-card">
+            <h3>📖 เกี่ยวกับฐานข้อมูล eBooks</h3>
+            <p>
+                ห้องสมุดศูนย์แพทยศาสตร์ศึกษาชั้นคลินิก 01 ได้รวบรวมฐานข้อมูลหนังสือเอิเล็กทรอนิกส์ชั้นนำระดับนานาชาติ เพื่อสนับสนุนการเรียนการสอน การค้นคว้าวิจัย และการปฏิบัติงานทางคลินิก ทรัพยากรเหล่านี้ช่วยเพิ่มประสิทธิภาพการเข้าถึงองค์ความรู้ทางการแพทย์ และยกระดับคุณภาพการดูแลผู้ป่วยอย่างแท้จริง
+            </p>
+        </div>
+    </section>
+
+    <!-- FILTER SECTION -->
+    <div class="filter-section">
+        <span class="filter-label">กรองตามประเภท:</span>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">ทั้งหมด</button>
+            <button class="filter-btn" data-filter="ebook">📚 eBooks</button>
+            <button class="filter-btn" data-filter="journal">📰 วารสาร</button>
+            <button class="filter-btn" data-filter="clinical">🩺 Clinical</button>
+            <button class="filter-btn" data-filter="research">🔬 Research</button>
+        </div>
+    </div>
+
+    <!-- RESEARCH CARDS -->
+    <section class="section-header">
+        <div class="section-label">// รายการฐานข้อมูล</div>
+        <div class="section-title">ฐานข้อมูล eBooks ที่ให้บริการ</div>
+        <div class="section-subtitle">ทรัพยากรอิเล็กทรอนิกส์ทางการแพทย์ชั้นนำระดับสากลสำหรับการเรียน การสอน และการวิจัย</div>
+    </section>
+
+    <div class="cards-carousel">
+        <div class="carousel-container" id="cardsContainer">
+
+            <!-- Card 1 -->
+            <div class="research-card" data-category="ebook,clinical">
+                <div class="card-image">
+                    <div style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 1rem;">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M10 8C10 6.89543 10.8954 6 12 6H36C37.1046 6 38 6.89543 38 8V40C38 41.1046 37.1046 42 36 42H12C10.8954 42 10 41.1046 10 40V8Z" fill="#0d6e6e" stroke="#0d6e6e" stroke-width="1.5"/>
+                            <path d="M14 10H34V38H14Z" fill="white"/>
+                            <path d="M18 16H30M18 22H30M18 28H26" stroke="#0d6e6e" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M24 10V42" stroke="#f39c12" stroke-width="2.5" opacity="0.6"/>
+                        </svg>
+                        <div style="font-weight: 600; font-size: clamp(11px, 2vw, 12px); color: white;">AccessMedicine</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-year">ตำราแพทย์</div>
+                    <div class="card-title">AccessMedicine - ตำราแพทย์อ้างอิงชั้นนำ</div>
+                    <button class="card-button">ดูรายละเอียด</button>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="research-card" data-category="ebook,journal,clinical">
+                <div class="card-image">
+                    <div style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 1rem;">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="6" y="8" width="18" height="30" rx="1.5" fill="#0d6e6e" stroke="#0d6e6e" stroke-width="1.5"/>
+                            <rect x="24" y="10" width="18" height="28" rx="1.5" fill="#f39c12" stroke="#f39c12" stroke-width="1.5"/>
+                            <path d="M10 14H20M10 20H20M10 26H20" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.8"/>
+                            <path d="M28 16H38M28 22H38M28 28H38" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.8"/>
+                        </svg>
+                        <div style="font-weight: 600; font-size: clamp(11px, 2vw, 12px); color: white;">ClinicalKey</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-year">eBooks + วารสาร</div>
+                    <div class="card-title">ClinicalKey - แพลตฟอร์มการตัดสินใจทางคลินิก</div>
+                    <button class="card-button">ดูรายละเอียด</button>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="research-card" data-category="ebook">
+                <div class="card-image">
+                    <div style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 1rem;">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M8 10C8 8.89543 8.89543 8 10 8H26V40H10C8.89543 40 8 39.1046 8 38V10Z" fill="#0d6e6e" stroke="#0d6e6e" stroke-width="1.5"/>
+                            <path d="M26 8C27.1046 8 28 8.89543 28 10V40C28 39.1046 27.1046 38 26 38V10C26 8.89543 26.8954 8 28 8H38C39.1046 8 40 8.89543 40 10V38C40 39.1046 39.1046 40 38 40H28" fill="#27ae60" stroke="#27ae60" stroke-width="1.5"/>
+                            <path d="M12 16H22M12 24H22M12 32H22" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.7"/>
+                            <path d="M30 16H36M30 24H36M30 32H36" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.7"/>
+                        </svg>
+                        <div style="font-weight: 600; font-size: clamp(11px, 2vw, 12px); color: white;">EBSCO eBooks</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-year">eBooks สุขภาพ</div>
+                    <div class="card-title">EBSCO eBooks - คอลเล็กชันหนังสือด้านสุขภาพ</div>
+                    <button class="card-button">ดูรายละเอียด</button>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="research-card" data-category="ebook,research">
+                <div class="card-image">
+                    <div style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 1rem;">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 6L24 12L36 6V42C36 43.1046 35.1046 44 34 44H14C12.8954 44 12 43.1046 12 42V6Z" fill="#f39c12" stroke="#f39c12" stroke-width="1.5" stroke-linejoin="round"/>
+                            <path d="M24 12V42" stroke="#0d6e6e" stroke-width="2" opacity="0.7"/>
+                            <path d="M16 18H20M16 26H20M16 34H20M28 18H32M28 26H32M28 34H32" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.8"/>
+                        </svg>
+                        <div style="font-weight: 600; font-size: clamp(11px, 2vw, 12px); color: white;">CU eLibrary</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-year">eBooks วิชาการ</div>
+                    <div class="card-title">CU eLibrary - ฐานข้อมูลหนังสือวิชาการทั่วไป</div>
+                    <button class="card-button">ดูรายละเอียด</button>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="research-card" data-category="ebook">
+                <div class="card-image">
+                    <div style="text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 1rem;">
+                        <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="24" cy="24" r="16" fill="#27ae60" stroke="#27ae60" stroke-width="1.5"/>
+                            <path d="M24 16C24 16 20 20 20 24C20 27.3137 21.7909 30.2 24 30.2C26.2091 30.2 28 27.3137 28 24C28 20 24 16 24 16Z" fill="white" opacity="0.9"/>
+                            <path d="M18 24C18 26.2091 19.7909 28 22 28" stroke="#0d6e6e" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+                            <path d="M30 24C30 26.2091 28.2091 28 26 28" stroke="#0d6e6e" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+                        </svg>
+                        <div style="font-weight: 600; font-size: clamp(11px, 2vw, 12px); color: white;">Open Access</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="card-year">หนังสือฟรี</div>
+                    <div class="card-title">Open Access eBooks - แหล่งเรียนรู้แบบเปิด</div>
+                    <button class="card-button">ดูรายละเอียด</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- CTA SECTION -->
+    <div class="cta-section">
+        <button class="cta-button">
+            ดูรายการฐานข้อมูลทั้งหมด →
+        </button>
+    </div>
+
+    <!-- TABLE SECTION -->
+    <section class="table-section">
+        <div class="section-header">
+            <div class="section-label">// ตารางเปรียบเทียบ</div>
+            <div class="section-title">สรุปฐานข้อมูล eBooks ทั้งหมด</div>
+        </div>
+        <div class="table-card">
+            <div class="table-header">
+                📊 ตารางสรุปฐานข้อมูล eBooks และหนังสือเอิเล็กทรอนิกส์
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ชื่อฐานข้อมูล</th>
+                            <th>ผู้ให้บริการ</th>
+                            <th>ประเภทหลัก</th>
+                            <th>จุดเด่น</th>
+                            <th>การเข้าถึง</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="td-name">AccessMedicine</td>
+                            <td>McGraw-Hill</td>
+                            <td>eBooks แพทย์</td>
+                            <td>ตำราแพทย์มาตรฐานสูง</td>
+                            <td>ภายในเครือข่าย</td>
+                        </tr>
+                        <tr>
+                            <td class="td-name">ClinicalKey eBooks</td>
+                            <td>Elsevier</td>
+                            <td>eBooks + วารสาร</td>
+                            <td>ครอบคลุมหลายสาขา</td>
+                            <td>ภายในเครือข่าย</td>
+                        </tr>
+                        <tr>
+                            <td class="td-name">EBSCO eBooks Medical</td>
+                            <td>EBSCOhost</td>
+                            <td>eBooks สุขภาพ</td>
+                            <td>คอลเล็กชันจากหลายสำนักพิมพ์</td>
+                            <td>ภายในเครือข่าย</td>
+                        </tr>
+                        <tr>
+                            <td class="td-name">CU eLibrary / Gale eBooks</td>
+                            <td>Gale / Cengage</td>
+                            <td>eBooks วิชาการ</td>
+                            <td>สนับสนุนการเรียนรู้ข้ามสาขา</td>
+                            <td>ภายในเครือข่าย</td>
+                        </tr>
+                        <tr>
+                            <td class="td-name">Open Access eBooks</td>
+                            <td>หลายแหล่ง</td>
+                            <td>หนังสือออนไลน์ฟรี</td>
+                            <td>ไม่เสียค่าใช้จ่าย</td>
+                            <td>เข้าถึงได้ทุกที่</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>📚 ห้องสมุดศูนย์แพทยศาสตร์ศึกษา</h4>
+                <p>01 ศูนย์กลางทรัพยากรสารสนเทศทางการแพทย์ สนับสนุนการเรียนการสอน วิจัย และการดูแลผู้ป่วยให้ได้มาตรฐานสูง</p>
+            </div>
+            <div class="footer-col">
+                <h4>🔍 ฐานข้อมูล</h4>
+                <ul>
+                    <li><a href="#">ฐานข้อมูล eBooks</a></li>
+                    <li><a href="#">วารสารอิเล็กทรอนิกส์</a></li>
+                    <li><a href="#">ฐานข้อมูลออนไลน์อื่น ๆ</a></li>
+                    <li><a href="#">หนังสือเข้าใหม่</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>📖 บริการและอบรม</h4>
+                <ul>
+                    <li><a href="#">คู่มือการใช้งาน</a></li>
+                    <li><a href="#">อบรมการใช้ฐานข้อมูล</a></li>
+                    <li><a href="#">บริการสืบค้น</a></li>
+                    <li><a href="#">Document Delivery</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>📞 ติดต่อเรา</h4>
+                <ul>
+                    <li><a href="tel:043206911">โทร: 0-4320-6911</a></li>
+                    <li><a href="mailto:medlib@med.th">อีเมล: medlib@med.th</a></li>
+                    <li><a href="#">📍 ชั้น 2 อาคารแพทยศาสตร์</a></li>
+                    <li><a href="#">จ-ศ: 08:00-20:00 น.</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2568 ห้องสมุดศูนย์แพทยศาสตร์ศึกษา 01| Medical Library, Sappasitthiprasong Hospital</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Filter Functionality
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.research-card');
+
+    filterButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            filterButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+
+            const category = this.getAttribute('data-filter');
+
+            cards.forEach(card => {
+                if (category === 'all') {
+                    card.classList.remove('hidden');
+                } else {
+                    const cardCategories = card.getAttribute('data-category').split(',');
+                    if (cardCategories.includes(category)) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                }
+            });
+        });
+    });
+
+    // Card button interactivity
+    document.querySelectorAll('.card-button').forEach(button => {
+        button.addEventListener('click', function() {
+            const title = this.closest('.research-card').querySelector('.card-title').textContent;
+            alert('คลิก: ' + title + '\n\nจะเปิดหน้ารายละเอียด');
+        });
+    });
+
+    // Navigation button interactivity
+    document.querySelectorAll('.nav-btn').forEach(button => {
+        button.addEventListener('click', function() {
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // CTA Button
+    document.querySelector('.cta-button').addEventListener('click', function() {
+        alert('ดูรายการฐานข้อมูล eBooks ทั้งหมด');
+    });
+</script>
+
+</body>
+</html>
